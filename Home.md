@@ -10,4 +10,4 @@ Anchore has been designed to integrate transparently with typical developer work
 * [[Developing Anchore Modules| Anchore-Module-Dev]] - Learn how to create your own Anchore modules.
 * [[Command Reference|Command-Reference]] - Zach's stuff goes here
 * [[Communication|Anchore-Communication]] - Links and information about getting help, contributing to the project, and general discussion.
-* [[Test|Test.html]] - Test
+* [[Test|Test]] - Test
