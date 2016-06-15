@@ -8,5 +8,5 @@ Anchore has been designed to integrate transparently with typical developer work
 * [[Applying Policy Gates|Gates]] - Learn about Anchore's "gate" concept.
 * [[Querying Container Images|Example-Queries]] - Many example query commands along with description and output. 
 * [[Developing Anchore Modules| Anchore-Module-Dev]] - Learn how to create your own Anchore modules.
-* [[Command Reference|Command-Reference]] - Zach's stuff goes here
+* [[Command Reference|Command-Reference]] - Command Reference Guide
 * [[Communication|Anchore-Communication]] - Links and information about getting help, contributing to the project, and general discussion.
