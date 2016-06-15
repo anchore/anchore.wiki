@@ -8,7 +8,7 @@ $ anchore sync catalog
 
 ## Subscriptions
 
-Anchore has a curated list of base container images to which you can subscribe. These images generally come from public container repositories such as DockerHub. Subscribing to images publish them to your local Docker repository and allows you to run a variety of queries and reports on them.
+Anchore has a curated list of base container images to which you can subscribe. These images generally come from public container repositories such as DockerHub. Subscribing to images will pull them to your local Docker repository and allows you to run a variety of queries and reports on them.
 
 Run the following command to display a list of available images and a list of the images to which you are subscribed:
 ```
@@ -29,7 +29,7 @@ $ anchore subscriptions rm ubuntu
 
 ## Synchronization
 
-Once you've subscribed to some images, run this command to synchronize the metadata for your subscribed images to your Anchore system, and to publish them to your local Docker host from DockerHub:
+Once you've subscribed to some images, run this command to synchronize the metadata for your subscribed images to your Anchore system, and to pull the images to your local Docker host from DockerHub:
 
 ```
 $ anchore sync catalog
