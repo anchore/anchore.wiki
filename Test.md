@@ -1,4 +1,4 @@
-ANCHORE,
+ANCHORE
 ========
 
 [NAME](#NAME)
