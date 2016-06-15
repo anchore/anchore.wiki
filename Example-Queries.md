@@ -258,6 +258,24 @@ This query will scan the input image package manifests and display any known CVE
 
 ```
 # anchore explore query cve-scan all
++---------------+------------+----------------+--------------------+--------------------+--------------------+--------------------+
+|     CVEID     |  Severity  | *TotalAffected | VulnerablePackage  |    FixAvailable    |     FixImages      |   RebuildImages    |
++---------------+------------+----------------+--------------------+--------------------+--------------------+--------------------+
+| CVE-2016-1234 |   Medium   |       9        | glibc-2.19-18+deb8 |        None        | 2fa927b5cdd3(ubunt | 89fbcb00e7a2(devgo |
+|               |            |                |         u4         |                    | u:latest),0d409d33 | od:latest),efc0c83 |
+|               |            |                |                    |                    | b27e(nginx:latest) | dd448(devgood1:lat |
+|               |            |                |                    |                    | ,4244d33b9b0e(mong | est),bce886d12ce7( |
+|               |            |                |                    |                    | o:latest),0b4516a4 | devbad1:latest),dd |
+|               |            |                |                    |                    | 42e7(ubuntu:wily), | 8e3ac65a45(devbad0 |
+|               |            |                |                    |                    | 43c923d57784(redis |      :latest)      |
+|               |            |                |                    |                    |      :latest)      |                    |
+| CVE-2015-8853 |   Medium   |       5        | perl-5.20.2-3+deb8 | perl-5.20.2-3+deb8 | 0d409d33b27e(nginx | bce886d12ce7(devba |
+|               |            |                |         u4         |         u5         | :latest),4244d33b9 | d1:latest),dd8e3ac |
+|               |            |                |                    |                    | b0e(mongo:latest), | 65a45(devbad0:late |
+|               |            |                |                    |                    | 43c923d57784(redis |        st)         |
+|               |            |                |                    |                    |      :latest)      |                    |
+
+# anchore explore query cve-scan all
 +---------------+----------+----------------+-------------------------+----------------------------+----------------------------+
 |     CVEID     | Severity | *TotalAffected |       FixAvailable      |         FixImages          |       RebuildImages        |
 +---------------+----------+----------------+-------------------------+----------------------------+----------------------------+
