@@ -1,6 +1,14 @@
 ## Initialization
 
-If you haven't installed the Anchore command-line tools yet, please [[start here|Installing-Anchore]]. Once the tools are installed, you need to set up a couple of things. First, initialize your Anchore database with an initial sync:
+If you haven't installed the Anchore command-line tools yet, please [[start here|Installing-Anchore]]. 
+
+The anchore tools must be run as the root user. For simplicity you may want to setup an alias that runs Anchore as root.
+
+```
+$ alias anchore='/usr/bin/sudo /usr/bin/anchore'
+```
+
+Once the tools are installed, you need to set up a couple of things. First, initialize your Anchore database with an initial sync:
 
 ```
 $ anchore sync catalog
