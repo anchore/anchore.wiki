@@ -1,4 +1,12 @@
+### Anchore Command-line Tool Reference
+
+[[anchore|anchore]]
+
+## Anchore Analyze Operations
+
 [[anchore-analyze|anchore-analyze]]
+
+## Anchore Explore Operations
 
 [[anchore-explore|anchore-explore]]
 
@@ -8,9 +16,11 @@
 
 [[anchore-explore-visualize|anchore-explore-visualize]]
 
+## Anchore Gate Operations
+
 [[anchore-gate|anchore-gate]]
 
-[[anchore|anchore]]
+## Anchore Image Catalog Subscription Operations
 
 [[anchore-subscriptions-add|anchore-subscriptions-add]]
 
@@ -20,6 +30,8 @@
 
 [[anchore-subscriptions-show|anchore-subscriptions-show]]
 
+## Anchore Image Sync Operations
+
 [[anchore-sync-catalog|anchore-sync-catalog]]
 
 [[anchore-sync|anchore-sync]]
@@ -28,6 +40,8 @@
 
 [[anchore-sync-user-images|anchore-sync-user-images]]
 
+## Anchore System Operations
+
 [[anchore-system-backup|anchore-system-backup]]
 
 [[anchore-system|anchore-system]]
@@ -35,6 +49,8 @@
 [[anchore-system-restore|anchore-system-restore]]
 
 [[anchore-system-status|anchore-system-status]]
+
+## Anchore Toolbox Operations
 
 [[anchore-toolbox|anchore-toolbox]]
 
