@@ -1,4 +1,4 @@
-### Anchore Command-line Tool Reference
+# Anchore Command-line Tool Reference
 
 [[anchore|anchore]]
 
