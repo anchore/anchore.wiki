@@ -20,7 +20,7 @@
 
 [[anchore-gate|anchore-gate]]
 
-## Anchore Image Catalog Subscription Operations
+## Anchore Image Subscription Operations
 
 [[anchore-subscriptions|anchore-subscriptions]]
 
