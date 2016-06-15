@@ -11,7 +11,7 @@ ANCHORE
 NAME
 ----
 
-anchore, − manual page for anchore, version 0.9.0
+anchore − manual page for anchore, version 0.9.0
 
 SYNOPSIS
 --------
@@ -68,26 +68,10 @@ Developer debug output to stderr.
 
 Only errors to stderr, no status messages.
 
-<table>
-<col width="20%" />
-<col width="20%" />
-<col width="20%" />
-<col width="20%" />
-<col width="20%" />
-<tbody>
-<tr class="odd">
-<td align="left"></td>
-<td align="left"><p><strong>−−json</strong></p></td>
-<td align="left"></td>
-<td align="left"><p>Output formatted json to stdout.</p></td>
-<td align="left"></td>
-</tr>
-</tbody>
-</table>
+**−−json** Output formatted json to stdout.</p></td>
 
-**−−plain**
 
-Output formatted scriptable text to stdout.
+**−−plain** Output formatted scriptable text to stdout.
 
 **−−version**
 
