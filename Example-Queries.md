@@ -274,19 +274,11 @@ This query will scan the input image package manifests and display any known CVE
 |               |            |                |                    |                    | b0e(mongo:latest), | 65a45(devbad0:late |
 |               |            |                |                    |                    | 43c923d57784(redis |        st)         |
 |               |            |                |                    |                    |      :latest)      |                    |
-
-# anchore explore query cve-scan all
-+---------------+----------+----------------+-------------------------+----------------------------+----------------------------+
-|     CVEID     | Severity | *TotalAffected |       FixAvailable      |         FixImages          |       RebuildImages        |
-+---------------+----------+----------------+-------------------------+----------------------------+----------------------------+
-| CVE-2015-8853 |  Medium  |       2        |   perl-5.20.2-3+deb8u5  | 0d409d33b27e(nginx:latest) | 4f4fe87e72ea(devgood4:late |
-|               |          |                |                         |                            |            st)             |
-| CVE-2014-3127 |  Medium  |       1        |   dpkg-1.16.7ubuntu6.2  | 3e314f95dcac(ubuntu:quanta |            None            |
-|               |          |                |                         |             l)             |                            |
-| CVE-2014-0471 |  Medium  |       1        |   dpkg-1.16.7ubuntu6.1  | 3e314f95dcac(ubuntu:quanta |            None            |
-|               |          |                |                         |             l)             |                            |
-| CVE-2013-4576 |  Medium  |       1        | gnupg-1.4.11-3ubuntu4.4 | 3e314f95dcac(ubuntu:quanta |            None            |
-|               |          |                |                         |             l)             |                            |
+| CVE-2015-5276 |   Medium   |       3        |  gcc-4.9-4.9.2-10  |        None        | 0d409d33b27e(nginx |        None        |
+|               |            |                |                    |                    | :latest),0b4516a44 |                    |
+|               |            |                |                    |                    | 2e7(ubuntu:wily),4 |                    |
+|               |            |                |                    |                    | 3c923d57784(redis: |                    |
+|               |            |                |                    |                    |      latest)       |                    |
 ...
 ...
 ```
