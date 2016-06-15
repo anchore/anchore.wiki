@@ -22,19 +22,19 @@
 
 ## Anchore Image Catalog Subscription Operations
 
-[[anchore-subscriptions-add|anchore-subscriptions-add]]
-
 [[anchore-subscriptions|anchore-subscriptions]]
-
-[[anchore-subscriptions-rm|anchore-subscriptions-rm]]
 
 [[anchore-subscriptions-show|anchore-subscriptions-show]]
 
+[[anchore-subscriptions-add|anchore-subscriptions-add]]
+
+[[anchore-subscriptions-rm|anchore-subscriptions-rm]]
+
 ## Anchore Image Sync Operations
 
-[[anchore-sync-catalog|anchore-sync-catalog]]
-
 [[anchore-sync|anchore-sync]]
+
+[[anchore-sync-catalog|anchore-sync-catalog]]
 
 [[anchore-sync-status|anchore-sync-status]]
 
@@ -42,19 +42,17 @@
 
 ## Anchore System Operations
 
-[[anchore-system-backup|anchore-system-backup]]
-
 [[anchore-system|anchore-system]]
 
-[[anchore-system-restore|anchore-system-restore]]
-
 [[anchore-system-status|anchore-system-status]]
+
+[[anchore-system-backup|anchore-system-backup]]
+
+[[anchore-system-restore|anchore-system-restore]]
 
 ## Anchore Toolbox Operations
 
 [[anchore-toolbox|anchore-toolbox]]
-
-[[anchore-toolbox-setup-module-dev|anchore-toolbox-setup-module-dev]]
 
 [[anchore-toolbox-show-dockerfile|anchore-toolbox-show-dockerfile]]
 
@@ -65,4 +63,6 @@
 [[anchore-toolbox-show-taghistory|anchore-toolbox-show-taghistory]]
 
 [[anchore-toolbox-unpack|anchore-toolbox-unpack]]
+
+[[anchore-toolbox-setup-module-dev|anchore-toolbox-setup-module-dev]]
 
