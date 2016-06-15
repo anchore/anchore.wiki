@@ -8,7 +8,7 @@ Anchore requires a Linux system running Docker. Tested Linux distributions inclu
 * Ubuntu 15.10, Docker 1.11
 * Ubuntu 16.04, Docker 1.11
 
-Other versions and distributions may work as well, if all of the required dependencies are available. The Anchore command-line tools currently must be run on a Docker host.
+Other versions and distributions may work as well, if all of the required dependencies are available. The Anchore command-line tools currently must be run as the root user on a Docker host.
 
 ## Installation
 
