@@ -4,65 +4,65 @@
 
 ## Anchore Analyze Operations
 
-[[anchore-analyze|anchore-analyze]]
+[[analyze|anchore-analyze]]
 
 ## Anchore Explore Operations
 
-[[anchore-explore|anchore-explore]]
+[[explore|anchore-explore]]
 
-[[anchore-explore-query|anchore-explore-query]]
+[[explore-query|anchore-explore-query]]
 
-[[anchore-explore-report|anchore-explore-report]]
+[[explore-report|anchore-explore-report]]
 
-[[anchore-explore-visualize|anchore-explore-visualize]]
+[[explore-visualize|anchore-explore-visualize]]
 
 ## Anchore Gate Operations
 
-[[anchore-gate|anchore-gate]]
+[[gate|anchore-gate]]
 
 ## Anchore Image Subscription Operations
 
-[[anchore-subscriptions|anchore-subscriptions]]
+[[subscriptions|anchore-subscriptions]]
 
-[[anchore-subscriptions-show|anchore-subscriptions-show]]
+[[subscriptions-show|anchore-subscriptions-show]]
 
-[[anchore-subscriptions-add|anchore-subscriptions-add]]
+[[subscriptions-add|anchore-subscriptions-add]]
 
-[[anchore-subscriptions-rm|anchore-subscriptions-rm]]
+[[subscriptions-rm|anchore-subscriptions-rm]]
 
 ## Anchore Image Sync Operations
 
-[[anchore-sync|anchore-sync]]
+[[sync|anchore-sync]]
 
-[[anchore-sync-catalog|anchore-sync-catalog]]
+[[sync-catalog|anchore-sync-catalog]]
 
-[[anchore-sync-status|anchore-sync-status]]
+[[sync-status|anchore-sync-status]]
 
-[[anchore-sync-user-images|anchore-sync-user-images]]
+[[sync-user-images|anchore-sync-user-images]]
 
 ## Anchore System Operations
 
-[[anchore-system|anchore-system]]
+[[system|anchore-system]]
 
-[[anchore-system-status|anchore-system-status]]
+[[system-status|anchore-system-status]]
 
-[[anchore-system-backup|anchore-system-backup]]
+[[system-backup|anchore-system-backup]]
 
-[[anchore-system-restore|anchore-system-restore]]
+[[system-restore|anchore-system-restore]]
 
 ## Anchore Toolbox Operations
 
-[[anchore-toolbox|anchore-toolbox]]
+[[toolbox|anchore-toolbox]]
 
-[[anchore-toolbox-show-dockerfile|anchore-toolbox-show-dockerfile]]
+[[toolbox-show-dockerfile|anchore-toolbox-show-dockerfile]]
 
-[[anchore-toolbox-show-familytree|anchore-toolbox-show-familytree]]
+[[toolbox-show-familytree|anchore-toolbox-show-familytree]]
 
-[[anchore-toolbox-show-layers|anchore-toolbox-show-layers]]
+[[toolbox-show-layers|anchore-toolbox-show-layers]]
 
-[[anchore-toolbox-show-taghistory|anchore-toolbox-show-taghistory]]
+[[toolbox-show-taghistory|anchore-toolbox-show-taghistory]]
 
-[[anchore-toolbox-unpack|anchore-toolbox-unpack]]
+[[toolbox-unpack|anchore-toolbox-unpack]]
 
-[[anchore-toolbox-setup-module-dev|anchore-toolbox-setup-module-dev]]
+[[toolbox-setup-module-dev|anchore-toolbox-setup-module-dev]]
 
