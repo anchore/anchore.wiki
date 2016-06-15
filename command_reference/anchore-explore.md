@@ -4,11 +4,13 @@ Usage
 ```
 anchore explore [OPTIONS] COMMAND [ARGS]...
 
-Explore image content via queries, visualizations and reports for the
-selected image(s).
+    Explore image content via queries, visualizations and reports for the
+    selected image(s).
 
-Image IDs can be specified as hash ids, repo names (e.g. centos), or tags
-(e.g. centos:latest).
+    Image IDs can be specified as hash ids, repo names (e.g. centos), or
+    tags (e.g. centos:latest).
+
+
 ```
 
 ### Options

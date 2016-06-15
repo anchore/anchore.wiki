@@ -4,11 +4,13 @@ Usage
 ```
 anchore explore visualize [OPTIONS]
 
-Visualization provides a graphical representation of the relationship
-between images.
+    Visualization provides a graphical representation of the relationship
+    between images.
 
-Output is a set of image files in the tmp dir specified in the anchore
-config.yaml file or /tmp by default.
+    Output is a set of image files in the tmp dir specified in the anchore
+    config.yaml file or /tmp by default.
+
+
 ```
 
 ### Options
