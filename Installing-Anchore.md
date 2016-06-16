@@ -69,6 +69,17 @@ cd anchore
 pip install --user --upgrade .
 ```
 
+## AWS Images
+
+There is a public Amazon Web Services (AMI) image the has the Anchore tools pre-installed - after running this AMI and logging in via ssh, the steps in the [[Getting Started|Getting-Started]] can be executed right away.  The following lists the image AMI ID for each zone where the image is available:
+
+```
+US East 1 (N  Virginia) :  ami-6be32406
+US West 1 (N. California) : ami-078dc867
+US West 2 (Oregon) : ami-0ee2276e
+EU Central 1 (Frankfurt) : ami-c515fcaa
+```
+
 ## Getting Started
 
 Now that you have the Anchore command-line tools installed, go to the [[Getting Started|Getting-Started]] page to learn how to use them.
