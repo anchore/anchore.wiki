@@ -68,7 +68,7 @@ Now that you've subscribed to an image or two, you can run some simple queries o
 
 ### Package Queries
 
-This command will show you which images have the package "curl" installed:
+This command will show you which images have the package "dpkg" installed:
 
 ```
 $ anchore explore query has-package dpkg
