@@ -23,7 +23,7 @@ ANCHORESEC - This gate emits triggers if installed packages are found to have kn
 
 To review the full list of gates and triggers, along with descriptions of triggers and what they mean, inspect the 'anchore_gates.policy' file that is by default installed in your '~/.anchore/conf/' directory after running anchore for the first time.
 
-To run the anchore gates evaluate the default policy to just a particular image, run:
+To run the anchore gates against a particular image, run:
 
 ```
 $ anchore gate --image ubuntu
