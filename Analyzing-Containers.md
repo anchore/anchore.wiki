@@ -105,5 +105,5 @@ $ anchore analyze --force --image devgood --dockerfile ~/devgood/Dockerfile
 
 ## Next Steps
 
-Now that Anchore has built up a database of both Anchore base images and you own application images, you can move on to perform queries, and use the anchore 'gate' mechanism to apply policies and evaluate the status of analyzed images.
+Now that Anchore has built up a database of both Anchore base images and your own application images, you can move on to perform queries, and use the anchore 'gate' mechanism to apply policies and evaluate the status of analyzed images.
 
