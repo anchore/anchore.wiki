@@ -1,13 +1,13 @@
-Gates are a way to enforce policies applied to containers. This functionality allows you to integrate Anchore into your CI/CD workflow and make automated decisions based on the results of Anchore container image analysis. Gate policies can include things like file content changes, properties of Dockerfiles, presence of known vulnerabilities, and can be extended though creation of your own gate modules.  Each gate module has a top level name (we refer to this as simply the 'gate'), and can omit an arbitrary number of 'triggers' which indicate different events that are found by the gate when applied to a container image.  Finally, a gate policy is fully described by tuple - gate, trigger, action, and params.  The general sentence that describes what anchore does when evaluating a container image with gates is:
+Gates are a way to enforce policies applied to containers. This functionality allows you to integrate Anchore into your CI/CD workflow and make automated decisions based on the results of Anchore container image analysis. Gate policies can include things like file content changes, properties of Dockerfiles, presence of known vulnerabilities, and can be extended though creation of your own gate modules.  Each gate module has a top level name (we refer to this as simply the 'gate'), and can emit an arbitrary number of 'triggers' which indicate different events that are found by the gate when applied to a container image.  Finally, a gate policy is fully described by tuple - gate, trigger, action, and params.  The general sentence that describes what anchore does when evaluating a container image with gates is:
 
 ```
-gate G1 has omitted triggers T1, and T2 when applied to the input container.  evaluating policy P1 (G1:T1:A1:P1) against the gate output results in suggested action A1.
+gate G1 has emitted triggers T1, and T2 when applied to the input container.  evaluating policy P1 (G1:T1:A1:P1) against the gate output results in suggested action A1.
 ```
 
 Filling in those variables, we could say for example:
 
 ```
-gate PKGDIFF has omitted triggers PKGADD, and PKGDEL when applied to the input container.  evaluating policy P1 (PKGDIFF:PKGADD:STOP:none) against the gate output results in suggested action STOP.
+gate PKGDIFF has emitted triggers PKGADD, and PKGDEL when applied to the input container.  evaluating policy P1 (PKGDIFF:PKGADD:STOP:none) against the gate output results in suggested action STOP.
 ```
 
 ## Gates and Policies
@@ -15,10 +15,10 @@ gate PKGDIFF has omitted triggers PKGADD, and PKGDEL when applied to the input c
 Anchore ships with a set of gates that are ready to use, along with a default policy set that will be evaluated whenever anchore is called with the 'gate' command.  For example, the current list of Anchore gates follows:
 
 ```
-PKGDIFF - This gate omits triggers if the image is found to have added, removed, or installed a different version of a package from the container image it was derived from (i.e. base image).
-DOCKERFILECHECK - This gate omits triggers about items found in the container image's Dockerfile
-SUIDDIFF - This gate omits triggers if the image container SUID files that have been added, removed, or are different from the container image it was derived from (i.e. base image)
-ANCHORESEC - This gate omits triggers if installed packages are found to have known CVE vulnerabilities with fixes available.
+PKGDIFF - This gate emits triggers if the image is found to have added, removed, or installed a different version of a package from the container image it was derived from (i.e. base image).
+DOCKERFILECHECK - This gate emits triggers about items found in the container image's Dockerfile
+SUIDDIFF - This gate emits triggers if the image container SUID files that have been added, removed, or are different from the container image it was derived from (i.e. base image)
+ANCHORESEC - This gate emits triggers if installed packages are found to have known CVE vulnerabilities with fixes available.
 ```
 
 To review the full list of gates and triggers, along with descriptions of triggers and what they mean, inspect the 'anchore_gates.policy' file that is by default installed in your '~/.anchore/conf/' directory after running anchore for the first time.
