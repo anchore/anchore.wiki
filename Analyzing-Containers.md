@@ -78,7 +78,7 @@ $ anchore explore --image devgood query show-pkg-diffs base
 
 ### Batch Image Analysis
 
-If you have a list of application containers that are built on you docker host that you would like to analyze, you can perform a batch analysis on all of the images with one anchore command, using the '--imagelist <file>' option instead of the '--image <imagename>' option to anchore:
+If you have a list of application containers that are built on your docker host that you would like to analyze, you can perform a batch analysis on all of the images with one anchore command, using the '--imagelist <file>' option instead of the '--image <imagename>' option to anchore:
 
 ```
 $ cat myimages.txt
