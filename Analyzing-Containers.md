@@ -45,7 +45,7 @@ Analyzing image: devgood
 Now, we can inspect the new image with all of the anchore queries, like we did with the anchore base images from the previous section:
 
 ```
-$ anchore explore --image devgood query has-package dpkg wget
+$ anchore query --image devgood has-package dpkg wget
 +--------------+----------------+------------+---------+----------------+
 |   ImageID    |    Repo/Tag    | QueryParam | Package |    Version     |
 +--------------+----------------+------------+---------+----------------+
@@ -59,7 +59,7 @@ $ anchore explore --image devgood query has-package dpkg wget
 Another interesting query is shown below, where we can see how the new application container image (devgood) compares to its base image (ubuntu:latest) from which it was derived (see the FROM line in the Dockerfile we used to build the devgood image):
 
 ```
-$ anchore explore --image devgood query show-pkg-diffs base
+$ anchore query --image devgood show-pkg-diffs base
 +--------------+--------------+----------------+--------------+-------------------+---------------------+
 |   ImageId    |   Repo/Tag   | CompareImageId |   Package    | InputImageVersion | CompareImageVersion |
 +--------------+--------------+----------------+--------------+-------------------+---------------------+
@@ -97,7 +97,7 @@ $ anchore analyze --image 96eecaf1019a --imagetype none
 
 ### Forcing Re-Analysis
 
-When an image has been successfully analyzed, Anchore will not re-analyze an image if analyze is called again for the image itself.  This helps save time when future images are analyzed that may contain previously analyzed images in their family tree.  If you wish to re-analyze an image explicitly (for example, if you add your own analyzer modules, or if you used the incorrect Dockerfile the first time the image was analyzed), you can use the '--force' option:
+When an image has been successfully analyzed, Anchore will not re-analyze an image if analyze is called again for the image itself unless any analyzer modules have changed, been added, or failed the last time they ran on a given image.  This helps save time when future images are analyzed that may contain previously analyzed images in their family tree.  If you wish to re-analyze an image explicitly (for example, if you add your own analyzer modules, or if you used the incorrect Dockerfile the first time the image was analyzed), you can use the '--force' option:
 
 ```
 $ anchore analyze --force --image devgood --dockerfile ~/devgood/Dockerfile

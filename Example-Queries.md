@@ -2,34 +2,63 @@
 
 Anchore ships with a number of query modules that can be used to inspect analyzed container images, ranging from file level through to characteristics like known CVE vulnerabilities against installed packages.  In this document, we show examples of these queries.  Note that we're showing the default output format (table), but you can request JSON or plaintext output by passing in the 'anchore --json ...' and 'anchore --plain ...' options, respectively.
 
-As the list of query modules grows, you can always get the latest list of available queries by running the 'anchore explore query' command.
+As the list of query modules grows, you can always get the latest list of available queries by running the 'anchore query' command.
 
 ```
-# anchore explore query
-+-----------------+---------------------------------------------------------+
-|      Query      |                        HelpString                       |
-+-----------------+---------------------------------------------------------+
-|  has-gateaction |  params: <STOP|WARN|GO> ... help: use 'all' to show all |
-|                 |                       gateactions                       |
-|   has-package   |    params: <package> <package> ... help: search input   |
-|                 |      image(s) for specified <package> installations     |
-|    list-files   |  params: <directory> <directory> ... help: use 'all' to |
-|                 |                      show all files                     |
-|  list-packages  |   params: <package string> <package string> ... help:   |
-|                 |  search for packages matching <package string>, or use  |
-|                 |                'all' to show all packages               |
-| show-file-diffs | params: <image ID to compare to> <another image ID> ... |
-|                 |    help: use 'base' for comparison against base image   |
-|  show-pkg-diffs | params: <image ID to compare to> <another image ID> ... |
-|                 |      help: use 'base' to compare against base image     |
-|   base-status   |  params: <base image ID> <base image ID> ... help: use  |
-|                 |             'all' to show all base image IDs            |
-| common-packages |  params: <base image ID> <base image ID> ... help: use  |
-|                 |             'all' to show all base image IDs            |
-|     cve-scan    |  params: <Low|Medium|High|Critical|Unknown|Negligible>  |
-|                 |   <another level> ... help: use 'all' to scan for all   |
-|                 |                     severity levels                     |
-+-----------------+---------------------------------------------------------+
+# anchore query
++----------------------+------------------------------------------------------------+
+| Query                | Help String                                                |
++----------------------+------------------------------------------------------------+
+| show-pkg-diffs       | params: <image ID to compare to> <another image ID> ...    |
+|                      | help: use 'base' to compare against base image             |
+| show-layer-info      | params: all | onlyimage ... help: shows dockerfile lines,  |
+|                      | associated layer IDs, and layer sizes.  If 'onlyimage' is  |
+|                      | given, layers inherited from parent images are not         |
+|                      | displayed.                                                 |
+| show-file-diffs      | params: <image ID to compare to> <another image ID> ...    |
+|                      | help: use 'base' for comparison against base image         |
+| show-distro          | params: <distro> <distro> ... help: Shows the              |
+|                      | distro/version that the container image is based on - use  |
+|                      | 'all' for all or specify a string to filter the results.   |
+| list-retrieved-files | params: all | <file> <file> ... help: produce a list of    |
+|                      | all files that have been successfully retrieved and stored |
+|                      | during analysis of this image.  Files listed here can be   |
+|                      | used as input to the get-retrieved-files query.            |
+| list-packages        | params: <package name> <package name> ... help: use 'all'  |
+|                      | to show all packages                                       |
+| list-files           | params: <directory> <directory> ... help: use 'all' to     |
+|                      | show all files                                             |
+| list-files-detail    | params: <directory prefix> <directory prefix> ... help:    |
+|                      | use 'all' to show all files                                |
+| has-package          | params: <package> <package> ... help: search input         |
+|                      | image(s) for specified <package> installations             |
+| has-gateaction       | params: <STOP|WARN|GO> <STOP|WARN|GO> ... help: use 'all'  |
+|                      | to show all trigger/actions                                |
+| has-final-gateaction | params: <STOP|WARN|GO> <STOP|WARN|GO> ... help: use 'all'  |
+|                      | to show all trigger/actions                                |
+| get-retrieved-files  | params: <source_filename> <destination_dir> ... help:      |
+|                      | Extract <source_filename> from stored files and copy to    |
+|                      | local host at <destination_dir>/<source_filename>.  Use    |
+|                      | 'all' as <source_filename> to extract all stored files     |
+|                      | into <destination_dir>                                     |
+| size-bins            | params: <default>| binmax0 binmax1 binmax2 ... binmaxN     |
+|                      | help: use 'default' for default bins, otherwith specify a  |
+|                      | list of integers starting with 0 to define custom bins.    |
+|                      | ex: 0 10 100 200                                           |
+| distro-bins          | params: <all|summary> ... help: use 'all' to show distros  |
+|                      | by version, use 'summarize' to show distro count with any  |
+|                      | version                                                    |
+| cve-scan             | params: <Low|Medium|High|Critical|Unknown|Negligible>      |
+|                      | <another level> ... help: use 'all' to scan for all        |
+|                      | severity levels                                            |
+| cve-scan-simple      | params: <Low|Medium|High|Critical|Unknown|Negligible>      |
+|                      | <another level> ... help: use 'all' to scan for all        |
+|                      | severity levels                                            |
+| common-packages      | params: <base image ID> <base image ID> ... help: use      |
+|                      | 'all' to show all base image IDs                           |
+| base-status          | params: <base image ID> <base image ID> ... help: use      |
+|                      | 'all' to show all base image IDs                           |
++----------------------+------------------------------------------------------------+
 ```
 
 ## File Queries
@@ -38,7 +67,7 @@ As the list of query modules grows, you can always get the latest list of availa
 This query lists all files that are in the ubuntu container image, along with the file permissions.
 
 ```
-# anchore explore --image ubuntu query list-files all
+# anchore query --image ubuntu list-files all
 +--------------+---------------+-----------------------------+------------+
 |   ImageID    |    Repo/Tag   |             File            | Permission |
 +--------------+---------------+-----------------------------+------------+
@@ -57,7 +86,7 @@ This query lists all files that are in the ubuntu container image, along with th
 This query lists all files in /bin and /etc, within the ubuntu container image.
 
 ```
-# anchore explore --image ubuntu query list-files /bin /etc 
+# anchore query --image ubuntu list-files /bin /etc 
 +--------------+---------------+-----------------------------------------+------------+
 |   ImageID    |    Repo/Tag   |                   File                  | Permission |
 +--------------+---------------+-----------------------------------------+------------+
@@ -78,10 +107,38 @@ This query lists all files in /bin and /etc, within the ubuntu container image.
 ...
 ```
 
+This query shows the same files/filtered files list, but provides more detail about each file including the file size, type, link destination (if the file is a link), and sha256 checksum.
+
+```
+# anchore query --image ubuntu list-files-detail all  | more
++--------------+---------------+---------------------------------------+-------+---------+-------+---------------------------------------+---------------------------------------+
+| Image Id     | Repo Tags     | Filename                              | Type  | Size    | Mode  | Link Dest                             | Checksum                              |
++--------------+---------------+---------------------------------------+-------+---------+-------+---------------------------------------+---------------------------------------+
+| bd3d4369aebc | ubuntu:latest | /var/lib/dpkg/info/libapt-            | file  | 147079  | 0644  | NA                                    | 7b52c2d5d0782ad13170cd906e99ffdc102af |
+|              |               | pkg5.0:amd64.symbols                  |       |         |       |                                       | 47ba9cd0222a1825e53311006b5           |
+| bd3d4369aebc | ubuntu:latest | /usr/share/locale/de/LC_MESSAGES      | file  | 26167   | 0644  | NA                                    | f34e7f897a5e8a92fbca8c178b37014b9cff1 |
+|              |               | /libapt-pkg5.0.mo                     |       |         |       |                                       | 57310c78395051d1a5bd3593e8d           |
+| bd3d4369aebc | ubuntu:latest | /usr/share/zoneinfo/posix/Africa/Cona | slink | 24      | 0777  | ../../Atlantic/St_Helena              | DIRECTORY_OR_OTHER                    |
+|              |               | kry                                   |       |         |       |                                       |                                       |
+| bd3d4369aebc | ubuntu:latest | /usr/share/zoneinfo/Asia/Oral         | file  | 1017    | 0644  | NA                                    | 76aa8dc5b8dd07ddc6d5fa1322eb424d92965 |
+|              |               |                                       |       |         |       |                                       | 370dc85bc6d3443d3dca397ea88           |
+| bd3d4369aebc | ubuntu:latest | /usr/share/zoneinfo/America/La_Paz    | file  | 243     | 0644  | NA                                    | 2f6f5e9abf9c5cbce3a785f3d601b28cb06e2 |
+|              |               |                                       |       |         |       |                                       | 461131fb0311225f1d74fc59f91           |
+| bd3d4369aebc | ubuntu:latest | /usr/share/zoneinfo/Asia/Srednekolyms | file  | 1237    | 0644  | NA                                    | b7892d01de405841ec637d3c50758d7ef8455 |
+|              |               | k                                     |       |         |       |                                       | 66356d145d410df4fd32d413d2b           |
+| bd3d4369aebc | ubuntu:latest | /var/lib/dpkg/info/libstdc++6:amd64.t | file  | 60      | 0644  | NA                                    | f2bec0f57ef529571abb4370d4e3cfa911ae3 |
+|              |               | riggers                               |       |         |       |                                       | 606a0d31559bca5980c0a1de91e           |
+| bd3d4369aebc | ubuntu:latest | /sbin/installkernel                   | file  | 2638    | 0755  | NA                                    | ab0bedb106c10aa2c2ce88ca6bb9db1a97385 |
+|              |               |                                       |       |         |       |                                       | 4049b36a9961a532c4496051815           |
+| bd3d4369aebc | ubuntu:latest | /usr/share/bash-                      | file  | 921     | 0644  | NA                                    | c3dcadb79aa4b54a8c09721acae529ad6d264 |
+|              |               | completion/completions/rtcwake        |       |         |       |                                       | c794c64068d9f0e279039267f9c           |
+...
+```
+
 This query shows all file differences between the 'devgood' container image and its base image (ubuntu in this case).  The output will show if the MD5 checksums of the files are different, or will display 'NOTINSTALLED' if the file exists in one image or the other, but not both.
 
 ```
-# anchore explore --image devgood query show-file-diffs base
+# anchore query --image devgood show-file-diffs base
 +--------------+----------------+-----------+----------------------------+----------------------------+----------------------------+
 |   ImageID    |    Repo/Tag    | CompareID |            File            |     InputImageFileMD5      |      CompareImageMD5       |
 +--------------+----------------+-----------+----------------------------+----------------------------+----------------------------+
@@ -104,7 +161,7 @@ This query shows all file differences between the 'devgood' container image and 
 This query lists all packages installed in the ubuntu container image, along with the package version.
 
 ```
-# anchore explore --image ubuntu query list-packages all
+# anchore query --image ubuntu list-packages all
 +--------------+---------------+--------------------------+------------------------------+
 |   ImageID    |    Repo/Tag   |         Package          |           Version            |
 +--------------+---------------+--------------------------+------------------------------+
@@ -122,7 +179,7 @@ This query lists all packages installed in the ubuntu container image, along wit
 This query lists all packages installed in the ubuntu image that begin with the string 'sys'.
 
 ```
-# anchore explore --image ubuntu query list-packages sys
+# anchore query --image ubuntu list-packages sys
 +--------------+---------------+----------------+---------------------+
 |   ImageID    |    Repo/Tag   |    Package     |       Version       |
 +--------------+---------------+----------------+---------------------+
@@ -136,7 +193,7 @@ This query lists all packages installed in the ubuntu image that begin with the 
 This query will show all installations of the 'curl' package for each container image listed in the ~/myimages.txt file, along with the version of curl.
 
 ```
-# anchore explore --imagefile ~/myimages.txt query has-package curl
+# anchore query --imagefile ~/myimages.txt has-package curl
 +--------------+-----------------------+------------+---------+----------------------+
 |   ImageID    |        Repo/Tag       | QueryParam | Package |       Version        |
 +--------------+-----------------------+------------+---------+----------------------+
@@ -151,7 +208,7 @@ This query will show all installations of the 'curl' package for each container 
 This query will show the same, but for 'curl', 'systemd' and 'findutils' packages combined.
 
 ```
-# anchore explore --imagefile ~/myimages.txt query has-package curl systemd findutils
+# anchore query --imagefile ~/myimages.txt has-package curl systemd findutils
 +--------------+-----------------------+------------+-----------+----------------------+
 |   ImageID    |        Repo/Tag       | QueryParam |  Package  |       Version        |
 +--------------+-----------------------+------------+-----------+----------------------+
@@ -177,7 +234,7 @@ This query will show the same, but for 'curl', 'systemd' and 'findutils' package
 This query shows, for each image listed in the ~/myimages.txt file, any package differences (in the input image and not in its base, in the base but not in the input image, or in both images but at different version levels).
 
 ```
-# anchore explore --imagefile ~/myimages.txt query show-pkg-diffs base
+# anchore query --imagefile ~/myimages.txt show-pkg-diffs base
 +--------------+----------------+----------------+-------------------+-------------------+---------------------+
 |   ImageId    |    Repo/Tag    | CompareImageId |      Package      | InputImageVersion | CompareImageVersion |
 +--------------+----------------+----------------+-------------------+-------------------+---------------------+
@@ -192,7 +249,7 @@ This query shows, for each image listed in the ~/myimages.txt file, any package 
 This query shows, for each base image, popular packages that have been added by images that have been derived from said base. This query could be used for example to determine candidate package that could be added to the base image to reduce the number of unique container layers in your system, and simplify application dockerfiles.
 
 ```
-# anchore explore query common-packages all
+# anchore query common-packages all
 +--------------+-------------------+-------------------------+
 |    BaseId    |      Package      | *ChildImagesWithPackage |
 +--------------+-------------------+-------------------------+
@@ -207,12 +264,73 @@ This query shows, for each base image, popular packages that have been added by 
 +--------------+-------------------+-------------------------+
 ```
 
+## Image Queries
+
+This query shows the container image layer information, including the size of the layer as well as the line/command that corresponds to the layer:
+
+```
+# anchore query --image myimage show-layer-info all
++--------------+----------------+------------------------------------------------------------------+------------------+--------------------------------------------------------------------------------+-----------------------+
+| Image Id     | Repo Tags      | Layer Id                                                         | Layer Size Bytes | Dockerfile Line                                                                | Inherited From Parent |
++--------------+----------------+------------------------------------------------------------------+------------------+--------------------------------------------------------------------------------+-----------------------+
+| 176b250d5845 | myimage:latest | 176b250d5845697daf1b6604e349df80f206952f17c56b08108cc5d9bf838181 | 0                | CMD ["/bin/echo" "HELLO WORLD FROM GOOD DEV"]                                  | False                 |
+| 176b250d5845 | myimage:latest | e2e34af2c7ccf396cd5353f63603c0716c0b633d9d0aa0403a43ea08b1664426 | 96802401         | RUN yum -y install wget                                                        | False                 |
+| 176b250d5845 | myimage:latest | 904d6c400333c03490f618654231344a9129cd4946049dc2878ce53558e7b816 | 0                | CMD ["/bin/bash"]                                                              | True                  |
+| 176b250d5845 | myimage:latest | unknown                                                          | 0                | LABEL name=CentOS Base Image vendor=CentOS license=GPLv2 build-date=2016-06-02 | True                  |
+| 176b250d5845 | myimage:latest | unknown                                                          | 196743438        | ADD file:110f48bbb65584f70f0a2a8d77e835ee9165e701cc43b0f9365cddf97068548a in / | True                  |
+| 176b250d5845 | myimage:latest | unknown                                                          | 0                | MAINTAINER The CentOS Project <cloud-ops@centos.org>                           | True                  |
++--------------+----------------+------------------------------------------------------------------+------------------+--------------------------------------------------------------------------------+-----------------------+
+```
+
+The following queries are interesting when given a set of images.  The first shows, for a set of images in "imagefile", counts of which Linux distros the images are based upon.
+
+```
+# anchore query --imagefile ~/myimages.txt distro-bins default
++--------+----------------+--------------+------------------------------------------------------------------+
+| Distro | Distro Version | *Image Count | Image Ids                                                        |
++--------+----------------+--------------+------------------------------------------------------------------+
+| centos | 7              | 3            | 48af7837cb77b2feef400dd91ff5c9d770e8e29905bf122060c8e7cdc842c0d6 |
+|        |                |              | 176b250d5845697daf1b6604e349df80f206952f17c56b08108cc5d9bf838181 |
+|        |                |              | 7a3866e0e06ea1e2582419bf7992b4857e659f203cf329a7ccd83c8645a73deb |
+| ubuntu | 16.04          | 2            | bd3d4369aebc4945be269859df0e15b1d32fefa2645f5699037d7d8c6b415a10 |
+|        |                |              | 2fa927b5cdd31cdec0027ff4f45ef4343795c7a2d19a9af4f32425132a222330 |
+| ubuntu | 14.04          | 1            | 38c759202e30c0d088367425a0252634c3b401e77d547d16ea25d2af6836224d |
+| debian | 8              | 1            | d47ce68cdcfde4c4db174683afcc2e9121642a4fb89c8955964c764abdd84bc4 |
+| debian | 7              | 1            | dd8e3ac65a4551db532ccc4f757307de0a9fd099195fe3be1dcc7def5f6dd9b6 |
+| alpine | 3.4.0          | 1            | 254fe143717cdc6ee11e9ee64fee796e44b5f02bdb7b1fa7026df3ac84a67c01 |
++--------+----------------+--------------+------------------------------------------------------------------+
+```
+
+This query shows counts of images sizes for a given list of images.
+
+```
+# anchore query --imagefile ~/myimages.txt size-bins default
++-----------------+-------------+------------------------------------------------------------------+
+| Size Range(MBs) | Image Count | Image Ids                                                        |
++-----------------+-------------+------------------------------------------------------------------+
+| 0-25            | 1           | 254fe143717cdc6ee11e9ee64fee796e44b5f02bdb7b1fa7026df3ac84a67c01 |
+| 25-50           | 0           | N/A                                                              |
+| 50-100          | 0           | N/A                                                              |
+| 100-250         | 5           | 48af7837cb77b2feef400dd91ff5c9d770e8e29905bf122060c8e7cdc842c0d6 |
+|                 |             | bd3d4369aebc4945be269859df0e15b1d32fefa2645f5699037d7d8c6b415a10 |
+|                 |             | d47ce68cdcfde4c4db174683afcc2e9121642a4fb89c8955964c764abdd84bc4 |
+|                 |             | 38c759202e30c0d088367425a0252634c3b401e77d547d16ea25d2af6836224d |
+|                 |             | 2fa927b5cdd31cdec0027ff4f45ef4343795c7a2d19a9af4f32425132a222330 |
+| 250-500         | 3           | 176b250d5845697daf1b6604e349df80f206952f17c56b08108cc5d9bf838181 |
+|                 |             | 7a3866e0e06ea1e2582419bf7992b4857e659f203cf329a7ccd83c8645a73deb |
+|                 |             | dd8e3ac65a4551db532ccc4f757307de0a9fd099195fe3be1dcc7def5f6dd9b6 |
+| 500-1000        | 0           | N/A                                                              |
+| 1000++          | 0           | N/A                                                              |
++-----------------+-------------+------------------------------------------------------------------+
+```
+
+
 ## Control and Status Queries
 
 This query shows that status of the 'base' image for each container image listed in the ~/myimages.txt file.  If the status is 'up-to-date', it means that the container image that the input image was initially built from (e.g. what was specified in the input image's FROM line in its Dockerfile) is the same currently as it was when it was originally built.  The status is 'out-of-date', it means that if you were to rebuild the input image with the same Dockerfile, it would result in a different final image since the base has since been updated (indicated by the LatestBaseId column).  This query can be used to determine how 'fresh' the analyzed container images are with respect to their base images, and could trigger an action to rebuild and redeploy the application containers if they are getting too far out of date from their bases.
 
 ```
-# anchore  explore --imagefile ~/myimages.txt query base-status  all
+# anchore query --imagefile ~/myimages.txt base-status  all
 +--------------+-----------------------+---------------+-----------------------+------------+--------------+--------------------+
 | InputImageId |     InputRepo/Tag     | CurrentBaseId |  CurrentBaseRepo/Tag  |   Status   | LatestBaseId | LatestBaseRepo/Tag |
 +--------------+-----------------------+---------------+-----------------------+------------+--------------+--------------------+
@@ -228,7 +346,7 @@ This query shows that status of the 'base' image for each container image listed
 This query shows the final anchore gate action for each container image listed in the ~/myimages.txt file.  
 
 ```
-# anchore  explore --imagefile ~/myimages.txt query has-gateaction all
+# anchore query --imagefile ~/myimages.txt has-gateaction all
 +--------------+-----------------------+-------+---------+--------+
 |   ImageID    |        Repo/Tag       |  Gate | Trigger | Action |
 +--------------+-----------------------+-------+---------+--------+
@@ -244,7 +362,7 @@ This query shows the final anchore gate action for each container image listed i
 This query shows only those images from ~/myimages.txt that are currently showing a STOP action in one or more of their latest anchore gate policy evaluations.
 
 ```
-# anchore  explore --imagefile ~/myimages.txt query has-gateaction STOP
+# anchore query --imagefile ~/myimages.txt has-gateaction STOP
 +--------------+---------------+-------+---------+--------+
 |   ImageID    |    Repo/Tag   |  Gate | Trigger | Action |
 +--------------+---------------+-------+---------+--------+
@@ -252,12 +370,12 @@ This query shows only those images from ~/myimages.txt that are currently showin
 +--------------+---------------+-------+---------+--------+
 ```
 
-# Security Queries
+## Security Queries
 
 This query will scan the input image package manifests and display any known CVE vulnerabilities against installed packages, along with the fix package version.  In addition, the scan will show the 'earliest' image in which the vulnerable package is installed (FixImages column), and which images that have been directly or indirectly derived from said image the vulnerable package has been inherited (RebuildImages column).  This query can be used to first determine if any known vulnerable package installations are present, and then as a guide to help remedy the vulnerability in an efficient manner: update the vulnerable images by installing the fixed package, and then simply re-build and re-deploy the child images (no need to manually update those packages since they will inherit the fix upon rebuild, just as they inherited the vulnerability when originally built).
 
 ```
-# anchore explore query cve-scan all
+# anchore query cve-scan all
 +---------------+------------+----------------+--------------------+--------------------+--------------------+--------------------+
 |     CVEID     |  Severity  | *TotalAffected | VulnerablePackage  |    FixAvailable    |     FixImages      |   RebuildImages    |
 +---------------+------------+----------------+--------------------+--------------------+--------------------+--------------------+
@@ -279,6 +397,23 @@ This query will scan the input image package manifests and display any known CVE
 |               |            |                |                    |                    | 2e7(ubuntu:wily),4 |                    |
 |               |            |                |                    |                    | 3c923d57784(redis: |                    |
 |               |            |                |                    |                    |      latest)       |                    |
+...
+...
+```
+
+This query shows just CVE information, without performing on how the vulnerability information trickles up into other derived images.
+
+```
+# anchore query --image ubuntu cve-scan-simple all
++---------------+----------+----------------+------------------------------------------------------------------+-------------------------------------------------------------+
+| *CVE ID       | Severity | Affected Count | Affected Image Ids                                               | URL                                                         |
++---------------+----------+----------------+------------------------------------------------------------------+-------------------------------------------------------------+
+| CVE-2016-6349 | Medium   | 1              | bd3d4369aebc4945be269859df0e15b1d32fefa2645f5699037d7d8c6b415a10 | http://people.ubuntu.com/~ubuntu-security/cve/CVE-2016-6349 |
+| CVE-2016-6323 | Low      | 1              | bd3d4369aebc4945be269859df0e15b1d32fefa2645f5699037d7d8c6b415a10 | http://people.ubuntu.com/~ubuntu-security/cve/CVE-2016-6323 |
+| CVE-2016-6313 | High     | 1              | bd3d4369aebc4945be269859df0e15b1d32fefa2645f5699037d7d8c6b415a10 | http://people.ubuntu.com/~ubuntu-security/cve/CVE-2016-6313 |
+| CVE-2016-5417 | Low      | 1              | bd3d4369aebc4945be269859df0e15b1d32fefa2645f5699037d7d8c6b415a10 | http://people.ubuntu.com/~ubuntu-security/cve/CVE-2016-5417 |
+| CVE-2016-5011 | Low      | 1              | bd3d4369aebc4945be269859df0e15b1d32fefa2645f5699037d7d8c6b415a10 | http://people.ubuntu.com/~ubuntu-security/cve/CVE-2016-5011 |
+| CVE-2016-3706 | Medium   | 1              | bd3d4369aebc4945be269859df0e15b1d32fefa2645f5699037d7d8c6b415a10 | http://people.ubuntu.com/~ubuntu-security/cve/CVE-2016-3706 |
 ...
 ...
 ```

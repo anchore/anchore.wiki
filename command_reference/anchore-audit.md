@@ -2,15 +2,10 @@ Usage
 -----
 
 ```
-anchore explore [OPTIONS] COMMAND [ARGS]...
-
-    Explore image content via queries, visualizations and reports for the
-    selected image(s).
+anchore audit [OPTIONS] COMMAND [ARGS]...
 
     Image IDs can be specified as hash ids, repo names (e.g. centos), or
     tags (e.g. centos:latest).
-
-
 ```
 
 ### Options
@@ -27,6 +22,4 @@ Name | Description
 
 Name | Description
 ---- | -----------
-`query` | Run specified query (leave blank to show list).
-`report` | Show analysis report of the specified image(s).
-`visualize` | Generate relationship graph of images.
+`report` | Generate summarized report of specified images.

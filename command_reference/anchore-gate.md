@@ -61,6 +61,11 @@ Name | Description
 `--imagefile <file>` | Process image IDs listed in specified file. Cannot be combined with --image
 `--include-allanchore` | Include all images known by anchore
 `--editpolicy` | Edit the gate policies for specified image(s).
+`--rmpolicy` | Delete the policies for specified image(s), revert to default policy.
+`--listpolicy` | List the current gate policy for specified image(s).
+`--updatepolicy <file>` | Store the input gate policy file as the policy for specified image(s).
+`--policy <file>` | Use the specified policy file instead of the default.
+`--show-gatehelp` | Show all gate names, triggers, and params that can be used to build an anchore policy
 `--whitelist` | Edit evaluated gate triggers and optionally whitelist them.
 `--extended-help` | Show extended help content, similar to manpage, and exit.
 `--help` | Show this message and exit.

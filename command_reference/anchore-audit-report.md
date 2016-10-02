@@ -2,7 +2,7 @@ Usage
 -----
 
 ```
-anchore explore report [OPTIONS]
+anchore audit report [OPTIONS]
 
     Show analysis report of the specified image(s).
 
@@ -20,8 +20,9 @@ anchore explore report [OPTIONS]
 
     GateStatus - The overall aggregate gate output status: GO|STOP|WARN
 
-    Counts - The counts for various attributes of the images such as
-    packages, files, and suid files
+    Size - The size in bytes of the image on disk          Counts - The
+    counts for various attributes of the images such as packages, files,
+    and suid files
 
     BaseDiffs - Differences of this image from its base image
 

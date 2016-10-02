@@ -4,44 +4,66 @@ The Anchore command-line tools are written in Python, and can be installed easil
 
 Anchore requires a Linux system running Docker. Tested Linux distributions include:
 
-* CentOS 7, Docker 1.11
-* Ubuntu 15.10, Docker 1.11
-* Ubuntu 16.04, Docker 1.11
+* CentOS 7, Docker >= 1.11
+* Ubuntu 15.10, Docker >= 1.11
+* Ubuntu 16.04, Docker >= 1.11
 
 Other versions and distributions may work as well, if all of the required dependencies are available. The Anchore command-line tools currently must be run as the root user on a Docker host.
 
 ## Installation
 
-Before installing the Anchore command-line tools themselves, you will need to prepare your host by installing Docker and a few dependency packages:
+Before installing the Anchore command-line tools themselves, you will need to prepare your host by installing Docker and for CentOS 7 hosts, you must enable the EPEL repository:
 
 ### CentOS 7
 
 * Install Docker: https://docs.docker.com/engine/installation/linux/centos/
-* Install EPEL repo (for pip) and dependency packages
+* Install EPEL:
 ```
 yum install https://dl.fedoraproject.org/pub/epel/epel-release-latest-7.noarch.rpm
-yum install python-pip graphviz rpm-python dpkg
 ```
 
 ### Ubuntu 15.10 and 16.04
 
 * Install Docker: https://docs.docker.com/engine/installation/linux/ubuntulinux/
-* Install dependency pacakges
-```
-apt-get install python-pip graphviz python-rpm yum
-```
 
 ### Install Anchore Command-line Tools
 
-There are several ways to install the Anchore command-line tools: from the Python Package Index (PIP), or from source. The easiest way is to install from PIP:  
+There are several ways to install the Anchore command-line tools: from Anchore distro packages (RPM/DPKG), the Python Package Index (PIP), or from source. The easiest way is to install the Anchore distro packages:
 
+CentOS 7:
 ```
-pip install anchore
+yum install https://dl.fedoraproject.org/pub/epel/epel-release-latest-7.noarch.rpm
+yum install http://repo.ancho.re/anchore/1.0/centos/7/noarch/anchore-release-1.0.0-1.el7.centos.noarch.rpm
+yum install anchore
+```
+
+Ubuntu 16.04:
+```
+wget -O - http://repo.ancho.re/anchore/ubuntu/conf/anchore.gpg.key|apt-key add -
+echo "deb http://repo.ancho.re/anchore/ubuntu xenial main" > /etc/apt/sources.list.d/anchore.list
+apt-get update
+apt-get install python-anchore
 ```
 
 That's it, you're done!
 
-If you prefer to install directly from a source checkout, see below.
+If you prefer to install directly from pip or from a source checkout, see below.
+
+### From pip
+
+CentOS 7:
+
+```
+yum install https://dl.fedoraproject.org/pub/epel/epel-release-latest-7.noarch.rpm
+yum install python-pip graphviz rpm-python dpkg
+pip install anchore
+```
+
+Ubuntu 16.04/15.10:
+```
+apt-get install python-pip graphviz python-rpm yum
+pip install anchore
+```
 
 ### From Source
 
@@ -69,15 +91,31 @@ cd anchore
 pip install --user --upgrade .
 ```
 
-## AWS Images
+## Anchore Containers
 
-There is a public Amazon Web Services (AMI) image the has the Anchore tools pre-installed - after running this AMI and logging in via ssh, the steps in the [[Getting Started|Getting-Started]] can be executed right away.  The following lists the image AMI ID for each zone where the image is available:
+There are several containers hosted in dockerhub with Anchore pre-installed.  For the latest list, you can visit https://hub.docker.com/u/anchore/
+
+* Anchore CLI latest versioned (stable or release candidate):
+
+```docker pull anchore/cli:latest```
+
+* Anchore CLI specific version (ex v1.0.0):
+
+```docker pull anchore/cli:1.0.0```
+
+* Anchore CLI dev head (latest code from github master):
+
+```docker pull anchore/cli:dev```
+
+Once any of these containers is available on your local system, you need to pass the docker socket through to the container when it is run:
 
 ```
-US East 1 (N  Virginia) :  ami-6be32406
-US West 1 (N. California) : ami-078dc867
-US West 2 (Oregon) : ami-0ee2276e
-EU Central 1 (Frankfurt) : ami-c515fcaa
+docker run -d --name anchore_cli -v /var/run/docker.sock:/var/run/docker.sock anchore/cli:latest
+```
+Then, you can run any anchore command as normal, prefixing with 'docker exec anchore_cli' to run the anchore command within the previously started anchore container:
+
+```
+docker exec anchore_cli anchore --help
 ```
 
 ## Getting Started

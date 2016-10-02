@@ -16,15 +16,16 @@ and run policy-based gate-functions against container images to help an
 ops team decide if a container should go into the CI/CD pipeline and on to
 production based on attributes of the Dockerfile, built image, or both.
 
-After installation, the first command run must be: 'anchore sync catalog'
-to initialize the system and load subscription data.
+After installation, the first command run should be: 'anchore feeds list'
+to initialize the system and load feed data.
 
-Subscriptions are lists of container images (e.g. ubuntu:latest, centos:7,
-nginx:latest), that anchore will automatically fetch from docker hub
-during a catalog sync to keep up-to-date and will also download the latest
-analysis data on those images from the anchore web service. Except during
-a sync, no network connectivity is required by anchore to run analysis and
-query images.
+Feeds are different types of data that the anchore web service makes
+available for certain container image queries and scans.  At any point in
+time, you can use the 'anchore feeds' commands to sync the latest data
+from the anchore web service, subscribe and/or unsubscribe from anchore
+feeds, or get a list of available feeds. Except during feeds operations,
+no network connectivity is required by anchore to run analysis and query
+images.
 
 Configuration Files:
 
@@ -44,15 +45,20 @@ for more help on gates).
 
 High-level example flows:
 
-Initialize the system and subscribe to 'ubuntu' image:
+Initialize the system and sync the by-default subscribed feed
+'vulnerabilties':
 
-anchore sync catalog
-anchore subscriptions add ubuntu
-anchore sync catalog
+anchore feeds list
+anchore feeds sync
+
+Analyze an image
+
+docker pull nginx:latest anchore analyze --image nginx:latest --imagetype
+base
 
 Generate a summary report on all analyzed images
 
-anchore explore report
+anchore audit report
 
 Check gate output for nginx:latest:
 
@@ -68,6 +74,7 @@ Name | Description
 `--quiet` | Only errors to stderr, no status messages.
 `--json` | Output formatted json to stdout.
 `--plain` | Output formatted scriptable text to stdout.
+`--html` | Output formatted HTML table to stdout.
 `--version` | Show the version and exit.
 `--extended-help` | Show extended help content, similar to manpage, and exit.
 `--help` | Show this message and exit.
@@ -77,9 +84,11 @@ Name | Description
 Name | Description
 ---- | -----------
 `analyze` | Perform analysis on specified image IDs.
-`explore` | Search, report and query specified image IDs.
+`audit` | Commands to generate/review audit reports
+`feeds` | Manage syncing of and subscriptions to Anchore data feeds.
 `gate` | Perform and view gate evaluation on selected images
-`subscriptions` | Manage local subscriptions.
-`sync` | Synchronize images and metadata
-`system` | Anchore system-level operations, which do not...
+`login` | Log in to the Anchore service.
+`logout` | Log out of the Anchore service.
+`query` | Run specified query (leave blank to show list).
+`system` | System level operations.
 `toolbox` | Useful tools and operations on images and containers

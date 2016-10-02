@@ -4,65 +4,47 @@
 
 ## Anchore Analyze Operations
 
-[[analyze|anchore-analyze]]
+[[anchore-analyze|anchore-analyze]]
 
-## Anchore Explore Operations
+## Anchore Audit and Query Operations
 
-[[explore|anchore-explore]]
+[[anchore-query|anchore-query]]
 
-[[explore-query|anchore-explore-query]]
+[[anchore-audit|anchore-audit]]
 
-[[explore-report|anchore-explore-report]]
+[[anchore-audit-report|anchore-audit-report]]
 
-[[explore-visualize|anchore-explore-visualize]]
+
+## Anchore Data Feeds Operations
+
+[[anchore-feeds|anchore-feeds]]
+
+[[anchore-feeds-list|anchore-feeds-list]]
+
+[[anchore-feeds-sub|anchore-feeds-sub]]
+
+[[anchore-feeds-sync|anchore-feeds-sync]]
+
+[[anchore-feeds-unsub|anchore-feeds-unsub]]
 
 ## Anchore Gate Operations
 
-[[gate|anchore-gate]]
-
-## Anchore Image Subscription Operations
-
-[[subscriptions|anchore-subscriptions]]
-
-[[subscriptions-show|anchore-subscriptions-show]]
-
-[[subscriptions-add|anchore-subscriptions-add]]
-
-[[subscriptions-rm|anchore-subscriptions-rm]]
-
-## Anchore Image Sync Operations
-
-[[sync|anchore-sync]]
-
-[[sync-catalog|anchore-sync-catalog]]
-
-[[sync-status|anchore-sync-status]]
-
-[[sync-user-images|anchore-sync-user-images]]
+[[anchore-gate|anchore-gate]]
 
 ## Anchore System Operations
 
-[[system|anchore-system]]
+[[anchore-system|anchore-system]]
 
-[[system-status|anchore-system-status]]
+[[anchore-system-backup|anchore-system-backup]]
 
-[[system-backup|anchore-system-backup]]
+[[anchore-system-restore|anchore-system-restore]]
 
-[[system-restore|anchore-system-restore]]
+[[anchore-system-status|anchore-system-status]]
+
+[[anchore-login|anchore-login]]
+
+[[anchore-logout|anchore-logout]]
 
 ## Anchore Toolbox Operations
 
-[[toolbox|anchore-toolbox]]
-
-[[toolbox-show-dockerfile|anchore-toolbox-show-dockerfile]]
-
-[[toolbox-show-familytree|anchore-toolbox-show-familytree]]
-
-[[toolbox-show-layers|anchore-toolbox-show-layers]]
-
-[[toolbox-show-taghistory|anchore-toolbox-show-taghistory]]
-
-[[toolbox-unpack|anchore-toolbox-unpack]]
-
-[[toolbox-setup-module-dev|anchore-toolbox-setup-module-dev]]
-
+[[anchore-toolbox|anchore-toolbox]]

@@ -21,9 +21,14 @@ Name | Description
 
 Name | Description
 ---- | -----------
+`delete` | Delete input image(s) from the Anchore DB
+`export` | Export image anchore data to a JSON file.
+`import` | Import image anchore data from a JSON file.
 `setup-module-dev` | Setup a module development environment
+`show` | Show image summary information
+`show-analyzer-status` | Show analyzer status for specified image
 `show-dockerfile` | Generate (or display actual) image Dockerfile
 `show-familytree` | Show image family tree image IDs
 `show-layers` | Show image layer IDs
 `show-taghistory` | Show history of all known repo/tags for image
-`unpack` | Unpack and Squash image to local filesystem
+`unpack` | Unpack the specified image into a temp location
