@@ -1,4 +1,4 @@
-The Anchore command-line tools are written in Python, and can be installed easily via [distro packages (RPM, DPKG)](https://repo.ancho.re/anchore/), [PIP (Python Package Index)](https://pypi.python.org/pypi/anchore/1.0.0), pre-built containers [hosted on dockerhub](https://hub.docker.com/r/anchore/cli/), or via the [Anchore Jenkins plugin](https://wiki.jenkins-ci.org/display/JENKINS/Anchore+Container+Image+Scanner+Plugin). Please review the system requirements before installing.
+The Anchore command-line tools are written in Python, and can be installed easily via [distro packages (RPM, DPKG)](#from-distro-packages), [PIP (Python Package Index)](https://pypi.python.org/pypi/anchore/1.0.0), pre-built containers [hosted on dockerhub](https://hub.docker.com/r/anchore/cli/), or via the [Anchore Jenkins plugin](https://wiki.jenkins-ci.org/display/JENKINS/Anchore+Container+Image+Scanner+Plugin). Please review the system requirements before installing.
 
 ## System Requirements
 
@@ -77,6 +77,8 @@ apt-get install python-pip python-rpm yum
 pip install anchore
 ```
 
+The official Anchore PIP page is [here.](https://pypi.python.org/pypi/anchore/1.0.0)
+
 ### From Source
 
 This will install the Anchore command-line tools for the current user only.
@@ -86,6 +88,8 @@ git clone https://github.com/anchore/anchore
 cd anchore
 pip install --user --upgrade .
 ```
+
+The official Anchore source code page is in github, [here.](https://www.github.com/anchore/anchore/)
 
 ### Upgrade
 
@@ -129,6 +133,8 @@ Then, you can run any anchore command as normal, prefixing with 'docker exec anc
 ```
 docker exec anchore_cli anchore --help
 ```
+
+The official Anchore page in dockerhub is [here.](https://hub.docker.com/r/anchore/cli/)
 
 ## Getting Started
 
