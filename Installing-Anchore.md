@@ -42,7 +42,6 @@ There are several ways to install the Anchore command-line tools: from Anchore d
 
 CentOS 7:
 ```
-yum install https://dl.fedoraproject.org/pub/epel/epel-release-latest-7.noarch.rpm
 yum install http://repo.ancho.re/anchore/1.0/centos/7/noarch/anchore-release-1.0.0-1.el7.centos.noarch.rpm
 yum install anchore
 ```
