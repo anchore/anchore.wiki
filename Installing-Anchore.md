@@ -1,4 +1,9 @@
-The Anchore command-line tools are written in Python and can be installed and used in a variety of different environments.  Please review the [system requirements](#system-requirements) and [pre-requisites](#pre-requisites) before installing, and then choose the right installation method for you - via [distro packages (RPM, DPKG)](#from-distro-packages), [PIP (Python Package Index)](#from-pip), pre-built containers [hosted on dockerhub](#with-containers), or via the [Anchore Jenkins plugin](#with-jenkins). 
+The Anchore command-line tools are written in Python and can be installed and used in a variety of different environments.  Please review the [system requirements](#system-requirements) and [pre-requisites](#pre-requisites) before installing, and then choose the right installation method for you:
+
+* [Distro packages (RPM, DPKG)](#from-distro-packages)
+* [PIP (Python Package Index)](#from-pip)
+* Pre-built containers [hosted on dockerhub](#with-containers)
+* [Anchore Jenkins plugin](#with-jenkins). 
 
 ## System Requirements
 
