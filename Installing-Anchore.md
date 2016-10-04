@@ -41,9 +41,9 @@ apt-get install docker.io
 ```
 or, if you would prefer to run the latest version of docker, follow the instruction here: https://docs.docker.com/engine/installation/linux/ubuntulinux/
 
-### Installation
+## Installation
 
-There are several ways to install the Anchore command-line tools: from Anchore distro packages (RPM/DPKG), the Python Package Index (PIP), or from source. The easiest way is to install the Anchore distro packages.
+There are several ways to install the Anchore command-line tools: from distro packages (RPM/DPKG), from pip, from source, from pre-built containers, or using the jenkins plugin.  The sections below walk through the simple steps to install Anchore on your systems. The easiest way is to install the Anchore distro packages:
 
 ### From distro packages
 
