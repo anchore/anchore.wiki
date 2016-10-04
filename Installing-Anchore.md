@@ -50,8 +50,9 @@ yum install anchore
 
 Ubuntu 16.04:
 ```
-wget -O - http://repo.ancho.re/anchore/ubuntu/conf/anchore.gpg.key|apt-key add -
-echo "deb http://repo.ancho.re/anchore/ubuntu xenial main" > /etc/apt/sources.list.d/anchore.list
+apt-get install apt-transport-https
+wget -O - https://repo.ancho.re/anchore/ubuntu/conf/anchore.gpg.key|apt-key add -
+echo "deb https://repo.ancho.re/anchore/ubuntu xenial main" > /etc/apt/sources.list.d/anchore.list
 apt-get update
 apt-get install python-anchore
 ```
