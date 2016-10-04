@@ -96,22 +96,6 @@ pip install --user --upgrade .
 
 The official Anchore source code page is in github, [here.](https://www.github.com/anchore/anchore/)
 
-### Upgrade
-
-When a new version of anchore is released, upgrading to the latest code is simple:
-
-```
-pip install --upgrade anchore
-```
-
-or, from a source checkout:
-
-```
-git clone https://github.com/anchore/anchore
-cd anchore
-pip install --user --upgrade .
-```
-
 ### With containers
 
 There are several containers hosted in dockerhub with Anchore pre-installed.  For the latest list, you can visit https://hub.docker.com/u/anchore/
@@ -144,6 +128,44 @@ The official Anchore page in dockerhub is [here.](https://hub.docker.com/r/ancho
 ### With Jenkins
 
 We have made available a plugin that is installable from any running Jenkins installation via the 'Manage Jenkins->Manage Plugins' jenkins web UI.  For the best information about how to get started with the jenkins plugin, see official Anchore plugin page [here.](https://wiki.jenkins-ci.org/display/JENKINS/Anchore+Container+Image+Scanner+Plugin)
+
+### Upgrade
+
+When a new version of anchore is released, upgrading to the latest code is simple:
+
+From packages:
+
+```
+yum update anchore
+```
+```
+apt-get update
+apt-get install python-anchore
+```
+
+From pip:
+
+```
+pip install --upgrade anchore
+```
+
+From a source checkout:
+
+```
+git clone https://github.com/anchore/anchore
+cd anchore
+pip install --user --upgrade .
+```
+
+With containers:
+
+```
+docker pull anchore/cli:latest
+docker pull anchore/cli:1.0.0
+docker pull anchore/cli:dev
+```
+
+With Jenkins, when new plugin releases are available, you will be notified and guided though the upgrade via the jenkins plugin UI.
 
 ## Getting Started
 
