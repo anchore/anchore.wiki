@@ -16,7 +16,13 @@ Before installing the Anchore command-line tools themselves, you will need to pr
 
 ### CentOS 7
 
-* Install Docker: https://docs.docker.com/engine/installation/linux/centos/
+* Install Docker: 
+```
+yum install docker
+service docker start
+```
+or, if you would prefer to run the latest version of docker, follow the instruction here: https://docs.docker.com/engine/installation/linux/centos/
+
 * Install EPEL:
 ```
 yum install https://dl.fedoraproject.org/pub/epel/epel-release-latest-7.noarch.rpm
@@ -24,7 +30,11 @@ yum install https://dl.fedoraproject.org/pub/epel/epel-release-latest-7.noarch.r
 
 ### Ubuntu 15.10 and 16.04
 
-* Install Docker: https://docs.docker.com/engine/installation/linux/ubuntulinux/
+* Install Docker
+```
+apt-get install docker.io
+```
+or, if you would prefer to run the latest version of docker, follow the instruction here: https://docs.docker.com/engine/installation/linux/ubuntulinux/
 
 ### Install Anchore Command-line Tools
 
