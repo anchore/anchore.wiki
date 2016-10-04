@@ -67,13 +67,13 @@ CentOS 7:
 
 ```
 yum install https://dl.fedoraproject.org/pub/epel/epel-release-latest-7.noarch.rpm
-yum install python-pip graphviz rpm-python dpkg
+yum install python-pip rpm-python dpkg
 pip install anchore
 ```
 
 Ubuntu 16.04/15.10:
 ```
-apt-get install python-pip graphviz python-rpm yum
+apt-get install python-pip python-rpm yum
 pip install anchore
 ```
 
