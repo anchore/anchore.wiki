@@ -1,4 +1,4 @@
-The Anchore command-line tools are written in Python, and can be installed easily via PIP, the Python Package Index. Please review the system requirements before installing.
+The Anchore command-line tools are written in Python, and can be installed easily via distro packages (RPM, DPKG), PIP (Python Package Index), pre-built containers hosted on dockerhub, or via the Anchore Jenkins plugin. Please review the system requirements before installing.
 
 ## System Requirements
 
