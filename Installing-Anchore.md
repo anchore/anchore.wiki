@@ -38,7 +38,9 @@ or, if you would prefer to run the latest version of docker, follow the instruct
 
 ### Install Anchore Command-line Tools
 
-There are several ways to install the Anchore command-line tools: from Anchore distro packages (RPM/DPKG), the Python Package Index (PIP), or from source. The easiest way is to install the Anchore distro packages:
+There are several ways to install the Anchore command-line tools: from Anchore distro packages (RPM/DPKG), the Python Package Index (PIP), or from source. The easiest way is to install the Anchore distro packages.
+
+### From distro packages
 
 CentOS 7:
 ```
