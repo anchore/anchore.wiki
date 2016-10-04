@@ -143,7 +143,7 @@ The official Anchore page in dockerhub is [here.](https://hub.docker.com/r/ancho
 
 ### With Jenkins
 
-The official Anchore page for the Jenkins plugin is [here.](https://wiki.jenkins-ci.org/display/JENKINS/Anchore+Container+Image+Scanner+Plugin)
+We have made available a plugin that is installable from any running Jenkins installation via the 'Manage Jenkins->Manage Plugins' jenkins web UI.  For the best information about how to get started with the jenkins plugin, see official Anchore plugin page [here.](https://wiki.jenkins-ci.org/display/JENKINS/Anchore+Container+Image+Scanner+Plugin)
 
 ## Getting Started
 
