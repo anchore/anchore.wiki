@@ -1,4 +1,4 @@
-The Anchore command-line tools are written in Python, and can be installed easily via [distro packages (RPM, DPKG)](#from-distro-packages), [PIP (Python Package Index)](https://pypi.python.org/pypi/anchore/1.0.0), pre-built containers [hosted on dockerhub](https://hub.docker.com/r/anchore/cli/), or via the [Anchore Jenkins plugin](https://wiki.jenkins-ci.org/display/JENKINS/Anchore+Container+Image+Scanner+Plugin). Please review the system requirements before installing.
+The Anchore command-line tools are written in Python and can be installed and used in a variety of different environments.  Please review the [system requirements](#system-requirements) and [pre-requisites](#pre-requisites) before installing, and then choose the right installation method for you - via [distro packages (RPM, DPKG)](#from-distro-packages), [PIP (Python Package Index)](#from-pip), pre-built containers [hosted on dockerhub](#with-containers), or via the [Anchore Jenkins plugin](#with-jenkins). 
 
 ## System Requirements
 
@@ -10,7 +10,7 @@ Anchore requires a Linux system running Docker. Tested Linux distributions inclu
 
 Other versions and distributions may work as well, if all of the required dependencies are available. The Anchore command-line tools currently must be run as the root user on a Docker host.
 
-## Installation
+## Pre-requisites
 
 Before installing the Anchore command-line tools themselves, you will need to prepare your host by installing Docker and for CentOS 7 hosts, you must enable the EPEL repository:
 
@@ -36,7 +36,7 @@ apt-get install docker.io
 ```
 or, if you would prefer to run the latest version of docker, follow the instruction here: https://docs.docker.com/engine/installation/linux/ubuntulinux/
 
-### Install Anchore Command-line Tools
+### Installation
 
 There are several ways to install the Anchore command-line tools: from Anchore distro packages (RPM/DPKG), the Python Package Index (PIP), or from source. The easiest way is to install the Anchore distro packages.
 
@@ -107,7 +107,7 @@ cd anchore
 pip install --user --upgrade .
 ```
 
-## Anchore Containers
+### With containers
 
 There are several containers hosted in dockerhub with Anchore pre-installed.  For the latest list, you can visit https://hub.docker.com/u/anchore/
 
@@ -135,6 +135,10 @@ docker exec anchore_cli anchore --help
 ```
 
 The official Anchore page in dockerhub is [here.](https://hub.docker.com/r/anchore/cli/)
+
+### With Jenkins
+
+The official Anchore page for the Jenkins plugin is [here.](https://wiki.jenkins-ci.org/display/JENKINS/Anchore+Container+Image+Scanner+Plugin)
 
 ## Getting Started
 
