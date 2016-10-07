@@ -1,7 +1,5 @@
 # Anchore Command-line Tool Reference
 
-[anchore](command_reference/anchore)
-
 [[anchore|anchore]]
 
 ## Anchore Analyze Operations
