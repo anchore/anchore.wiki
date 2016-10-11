@@ -104,9 +104,9 @@ There are several containers hosted in dockerhub with Anchore pre-installed.  Fo
 
 ```docker pull anchore/cli:latest```
 
-* Anchore CLI specific version (ex v1.0.0):
+* Anchore CLI specific version (ex: <vers> == "1.0.0"):
 
-```docker pull anchore/cli:1.0.0```
+```docker pull anchore/cli:<vers>```
 
 * Anchore CLI dev head (latest code from github master):
 
