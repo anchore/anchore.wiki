@@ -82,7 +82,7 @@ apt-get install python-pip python-rpm yum
 pip install anchore
 ```
 
-The official Anchore PIP page is [here.](https://pypi.python.org/pypi/anchore/1.0.0)
+The official Anchore PIP page is [here.](https://pypi.python.org/pypi/anchore/)
 
 ### From Source
 
@@ -161,7 +161,6 @@ With containers:
 
 ```
 docker pull anchore/cli:latest
-docker pull anchore/cli:1.0.0
 docker pull anchore/cli:dev
 ```
 
