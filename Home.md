@@ -12,3 +12,5 @@ Anchore has been designed to integrate transparently with typical developer work
 * [[Developing Anchore Modules| Anchore-Module-Dev]] - Learn how to create your own Anchore modules.
 * [[Command Reference|Command-Reference]] - Command Reference Guide
 * [[Communication|Anchore-Communication]] - Links and information about getting help, contributing to the project, and general discussion.
+
+[<img src="https://anchore.io/service/badges/image/0d1e7962dc50ca88384169d3d46dbeb6907fa241b98f3af4927d141dd4280b99" />](https://anchore.io/image/dockerhub/0d1e7962dc50ca88384169d3d46dbeb6907fa241b98f3af4927d141dd4280b99?repo=anchore%2Fcli&tag=latest#overview)
