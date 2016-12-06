@@ -66,6 +66,7 @@ Name | Description
 `--updatepolicy <file>` | Store the input gate policy file as the policy for specified image(s).
 `--policy <file>` | Use the specified policy file instead of the default.
 `--show-gatehelp` | Show all gate names, triggers, and params that can be used to build an anchore policy
+`--show-policytemplate` | Generate policy template based on all installed gate/triggers
 `--whitelist` | Edit evaluated gate triggers and optionally whitelist them.
 `--extended-help` | Show extended help content, similar to manpage, and exit.
 `--help` | Show this message and exit.

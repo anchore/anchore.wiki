@@ -75,6 +75,7 @@ Name | Description
 `--json` | Output formatted json to stdout.
 `--plain` | Output formatted scriptable text to stdout.
 `--html` | Output formatted HTML table to stdout.
+`--config-override <config_opt>=<config_value> Override an anchore configuration option (can be used multiple times).
 `--version` | Show the version and exit.
 `--extended-help` | Show extended help content, similar to manpage, and exit.
 `--help` | Show this message and exit.
@@ -92,3 +93,4 @@ Name | Description
 `query` | Run specified query (leave blank to show list).
 `system` | System level operations.
 `toolbox` | Useful tools and operations on images and containers
+`whoami` | Show user data for current logged-in user if available

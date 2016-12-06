@@ -6,63 +6,70 @@ As the list of query modules grows, you can always get the latest list of availa
 
 ```
 # anchore query
-+----------------------+------------------------------------------------------------+
-| Query                | Help String                                                |
-+----------------------+------------------------------------------------------------+
-| show-pkg-diffs       | params: <image ID to compare to> <another image ID> ...    |
-|                      | help: use 'base' to compare against base image             |
-| show-layer-info      | params: all | onlyimage ... help: shows dockerfile lines,  |
-|                      | associated layer IDs, and layer sizes.  If 'onlyimage' is  |
-|                      | given, layers inherited from parent images are not         |
-|                      | displayed.                                                 |
-| show-file-diffs      | params: <image ID to compare to> <another image ID> ...    |
-|                      | help: use 'base' for comparison against base image         |
-| show-distro          | params: <distro> <distro> ... help: Shows the              |
-|                      | distro/version that the container image is based on - use  |
-|                      | 'all' for all or specify a string to filter the results.   |
-| list-retrieved-files | params: all | <file> <file> ... help: produce a list of    |
-|                      | all files that have been successfully retrieved and stored |
-|                      | during analysis of this image.  Files listed here can be   |
-|                      | used as input to the get-retrieved-files query.            |
-| list-packages        | params: <package name> <package name> ... help: use 'all'  |
-|                      | to show all packages                                       |
-| list-files           | params: <directory> <directory> ... help: use 'all' to     |
-|                      | show all files                                             |
-| list-files-detail    | params: <directory prefix> <directory prefix> ... help:    |
-|                      | use 'all' to show all files                                |
-| has-package          | params: <package> <package> ... help: search input         |
-|                      | image(s) for specified <package> installations             |
-| has-gateaction       | params: <STOP|WARN|GO> <STOP|WARN|GO> ... help: use 'all'  |
-|                      | to show all trigger/actions                                |
-| has-final-gateaction | params: <STOP|WARN|GO> <STOP|WARN|GO> ... help: use 'all'  |
-|                      | to show all trigger/actions                                |
-| get-retrieved-files  | params: <source_filename> <destination_dir> ... help:      |
-|                      | Extract <source_filename> from stored files and copy to    |
-|                      | local host at <destination_dir>/<source_filename>.  Use    |
-|                      | 'all' as <source_filename> to extract all stored files     |
-|                      | into <destination_dir>                                     |
-| size-bins            | params: <default>| binmax0 binmax1 binmax2 ... binmaxN     |
-|                      | help: use 'default' for default bins, otherwith specify a  |
-|                      | list of integers starting with 0 to define custom bins.    |
-|                      | ex: 0 10 100 200                                           |
-| distro-bins          | params: <all|summary> ... help: use 'all' to show distros  |
-|                      | by version, use 'summarize' to show distro count with any  |
-|                      | version                                                    |
-| cve-scan             | params: <Low|Medium|High|Critical|Unknown|Negligible>      |
-|                      | <another level> ... help: use 'all' to scan for all        |
-|                      | severity levels                                            |
-| cve-scan-simple      | params: <Low|Medium|High|Critical|Unknown|Negligible>      |
-|                      | <another level> ... help: use 'all' to scan for all        |
-|                      | severity levels                                            |
-| common-packages      | params: <base image ID> <base image ID> ... help: use      |
-|                      | 'all' to show all base image IDs                           |
-| base-status          | params: <base image ID> <base image ID> ... help: use      |
-|                      | 'all' to show all base image IDs                           |
-+----------------------+------------------------------------------------------------+
++----------------------+-------------------------------------------------------------+
+| Query                | Help String                                                 |
++----------------------+-------------------------------------------------------------+
+| get-retrieved-files  | params: <source_filename> <destination_dir> ... help:       |
+|                      | Extract <source_filename> from stored files and copy to     |
+|                      | local host at <destination_dir>/<source_filename>.  Use     |
+|                      | 'all' as <source_filename> to extract all stored files into |
+|                      | <destination_dir>                                           |
+| has-final-gateaction | params: <STOP|WARN|GO> <STOP|WARN|GO> ... help: use 'all'   |
+|                      | to show all trigger/actions                                 |
+| has-gateaction       | params: <STOP|WARN|GO> <STOP|WARN|GO> ... help: use 'all'   |
+|                      | to show all trigger/actions                                 |
+| has-package          | params: <package> <package> ... help: search input image(s) |
+|                      | for specified <package> installations                       |
+| list-files-detail    | params: <directory prefix> <directory prefix> ... help: use |
+|                      | 'all' to show all files                                     |
+| list-files           | params: <directory> <directory> ... help: use 'all' to show |
+|                      | all files                                                   |
+| list-npm-detail      | params: <package name> <package name> ... help: use 'all'   |
+|                      | to show all packages                                        |
+| list-npms            | params: <package name> <package name> ... help: use 'all'   |
+|                      | to show all packages                                        |
+| list-packages        | params: <package name> <package name> ... help: use 'all'   |
+|                      | to show all packages                                        |
+| list-retrieved-files | params: all | <file> <file> ... help: produce a list of all |
+|                      | files that have been successfully retrieved and stored      |
+|                      | during analysis of this image.  Files listed here can be    |
+|                      | used as input to the get-retrieved-files query.             |
+| show-distro          | params: <distro> <distro> ... help: Shows the               |
+|                      | distro/version that the container image is based on - use   |
+|                      | 'all' for all or specify a string to filter the results.    |
+| show-file-diffs      | params: <image ID to compare to> <another image ID>         |
+|                      | exclude=</some/path> exclude=</some/other/path> ... help:   |
+|                      | use 'base' as an imageId for comparison against base image, |
+|                      | and exclude=</some/path> to exclude results that begin with |
+|                      | the supplied path string                                    |
+| show-layer-info      | params: all | onlyimage ... help: shows dockerfile lines,   |
+|                      | associated layer IDs, and layer sizes.  If 'onlyimage' is   |
+|                      | given, layers inherited from parent images are not          |
+|                      | displayed.                                                  |
+| show-pkg-diffs       | params: <image ID to compare to> <another image ID> ...     |
+|                      | help: use 'base' to compare against base image              |
+| base-status          | params: <base image ID> <base image ID> ... help: use 'all' |
+|                      | to show all base image IDs                                  |
+| common-packages      | params: <base image ID> <base image ID> ... help: use 'all' |
+|                      | to show all base image IDs                                  |
+| cve-scan-simple      | params: <Low|Medium|High|Critical|Unknown|Negligible>       |
+|                      | <another level> ... help: use 'all' to scan for all         |
+|                      | severity levels                                             |
+| cve-scan             | params: <Low|Medium|High|Critical|Unknown|Negligible>       |
+|                      | <another level> ... help: use 'all' to scan for all         |
+|                      | severity levels                                             |
+| distro-bins          | params: <all|summary> ... help: use 'all' to show distros   |
+|                      | by version, use 'summarize' to show distro count with any   |
+|                      | version                                                     |
+| size-bins            | params: <default>| binmax0 binmax1 binmax2 ... binmaxN      |
+|                      | help: use 'default' for default bins, otherwith specify a   |
+|                      | list of integers starting with 0 to define custom bins.     |
+|                      | ex: 0 10 100 200                                            |
++----------------------+-------------------------------------------------------------+
+
 ```
 
 ## File Queries
-
 
 This query lists all files that are in the ubuntu container image, along with the file permissions.
 
@@ -158,7 +165,7 @@ This query shows all file differences between the 'devgood' container image and 
 
 ## Package Queries
 
-This query lists all packages installed in the ubuntu container image, along with the package version.
+This query lists all distro (RPM, DPKG, APKG, etc.) packages installed in the ubuntu container image, along with the package version.
 
 ```
 # anchore query --image ubuntu list-packages all
@@ -176,7 +183,7 @@ This query lists all packages installed in the ubuntu container image, along wit
 ...
 ```
 
-This query lists all packages installed in the ubuntu image that begin with the string 'sys'.
+This query lists all distro packages installed in the ubuntu image that begin with the string 'sys'.
 
 ```
 # anchore query --image ubuntu list-packages sys
@@ -263,6 +270,38 @@ This query shows, for each base image, popular packages that have been added by 
 | 4244d33b9b0e |        sudo       |            1            |
 +--------------+-------------------+-------------------------+
 ```
+
+This query will show all Node Package Manager (NPM) packages that were found installed in the analyzed container:
+
+```
+# anchore query --image node list-npms all | more
++--------------+-----------------------+------------------------------+---------+------------------------------------------+
+| Image Id     | Repo Tags             | *Package Name                | Version | Location                                 |
++--------------+-----------------------+------------------------------+---------+------------------------------------------+
+| f5eca816b45d | docker.io/node:latest | xtend                        | 4.0.1   | /usr/local/lib/node_modules/npm/node_mod |
+|              |                       |                              |         | ules/request/node_modules/har-           |
+|              |                       |                              |         | validator/node_modules/is-my-json-       |
+|              |                       |                              |         | valid/node_modules/xtend/package.json    |
+| f5eca816b45d | docker.io/node:latest | write-file-atomic            | 1.2.0   | /usr/local/lib/node_modules/npm/node_mod |
+|              |                       |                              |         | ules/write-file-atomic/package.json      |
+```
+
+This query will list NPMs, but with more detail about each installed package:
+
+```
+# anchore query --image node list-npm-detail all | more
++--------------+-----------------------+------------------------------+---------+------------------------------------------+------------------------------------------+----------------------------+------------------------------------------+
+| Image Id     | Repo Tags             | Package Name                 | Version | Origin                                   | Source                                   | License                    | Location                                 |
++--------------+-----------------------+------------------------------+---------+------------------------------------------+------------------------------------------+----------------------------+------------------------------------------+
+| f5eca816b45d | docker.io/node:latest | lodash.union                 | 4.6.0   | John-David Dalton                        | git+https://github.com/lodash/lodash.git | MIT                        | /usr/local/lib/node_modules/npm/node_mod |
+|              |                       |                              |         | (http://allyoucanleet.com/)              |                                          |                            | ules/lodash.union/package.json           |
+| f5eca816b45d | docker.io/node:latest | spdx-license-ids             | 1.2.0   | Shinnosuke Watanabe                      | git+https://github.com/shinnn/spdx-      | Unlicense                  | /usr/local/lib/node_modules/npm/node_mod |
+|              |                       |                              |         | (https://github.com/shinnn)              | license-ids.git                          |                            | ules/validate-npm-package-               |
+|              |                       |                              |         |                                          |                                          |                            | license/node_modules/spdx-expression-    |
+|              |                       |                              |         |                                          |                                          |                            | parse/node_modules/spdx-license-         |
+|              |                       |                              |         |                                          |                                          |                            | ids/package.json                         |
+```
+
 
 ## Image Queries
 

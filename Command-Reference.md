@@ -21,6 +21,8 @@
 
 [[anchore-feeds-list|anchore-feeds-list]]
 
+[[anchore-feeds-show|anchore-feeds-show]]
+
 [[anchore-feeds-sub|anchore-feeds-sub]]
 
 [[anchore-feeds-sync|anchore-feeds-sync]]
@@ -44,6 +46,8 @@
 [[anchore-login|anchore-login]]
 
 [[anchore-logout|anchore-logout]]
+
+[[anchore-whoami|anchore-whoami]]
 
 ## Anchore Toolbox Operations
 

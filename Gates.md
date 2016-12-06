@@ -12,16 +12,41 @@ gate PKGDIFF has emitted triggers PKGADD, and PKGDEL when applied to the input c
 
 ## Gates and Policies
 
-Anchore ships with a set of gates that are ready to use, along with a default policy set that will be evaluated whenever anchore is called with the 'gate' command.  For example, the current list of Anchore gates follows:
+Anchore ships with a set of gates that are ready to use, along with a default policy set that will be evaluated whenever anchore is called with the 'gate' command.  To get a list of all currently installed gates along with the list of triggers that each gate supports, run the following command:
 
 ```
-PKGDIFF - This gate emits triggers if the image is found to have added, removed, or installed a different version of a package from the container image it was derived from (i.e. base image).
-DOCKERFILECHECK - This gate emits triggers about items found in the container image's Dockerfile
-SUIDDIFF - This gate emits triggers if the image container SUID files that have been added, removed, or are different from the container image it was derived from (i.e. base image)
-ANCHORESEC - This gate emits triggers if installed packages are found to have known CVE vulnerabilities with fixes available.
+# anchore gate --show-gatehelp
 ```
 
-To review the full list of gates and triggers, along with descriptions of triggers and what they mean, inspect the 'anchore_gates.policy' file that is by default installed in your '~/.anchore/conf/' directory after running anchore for the first time.
+A short snippet of output from the above command follows:
+
+```
+# anchore gate --show-gatehelp
+ANCHORESEC:
+  VULNCRITICAL:
+    description: triggers if a vulnerability of CRITICAL severity is found
+    params: none
+  VULNHIGH:
+    description: triggers if a vulnerability of HIGH severity is found
+    params: none
+...
+...
+DOCKERFILECHECK:
+  EXPOSE:
+    description: triggers if Dockerfile is EXPOSEing ports that are not in ALLOWEDPORTS,
+      or are in DENIEDPORTS
+    params: ALLOWEDPORTS,DENIEDPORTS
+  FROMSCRATCH:
+    description: triggers the FROM line specified "scratch" as the parent
+    params: None
+...
+...
+SUIDDIFF:
+  SUIDFILEADD:
+    description: triggers if the evaluated image has a file that is SUID and the base
+      image does not
+    params: none
+```
 
 To run the anchore gates against a particular image, run:
 
@@ -64,14 +89,20 @@ db688f102aeb: evaluated.
 ...
 ```
 
+## Using FINAL Action
+
+The gate command will output useful information to the screen for review, including a special 'FINAL' gate/trigger/action row that shows the highest level action (STOP > WARN > GO) for the complete set of gate output. In addition to being displayed visually, the command will also adjust its exit code based on the FINAL action that is determined:
+
+- FINAL action GO - exit code 0
+- FINAL action WARN - exit code 2
+- FINAL action STOP - exit code 1
+- gate command failed to execute - exit code 1
+
+As with all other anchore commands, that gate command can also be called with '--json' or '--plain' for use in an automated environment that prefers to parse the output and make decisions based on the anchore gate results rather than relying on the exit code alone.
+
 ## Specifying Per-Image Gate Policies
 
-To edit the recommended actions that are generated when applying policy to gates for an individual image, run the following command which will open up an editor in your terminal (can be overridden by setting the EDITOR environment variable), and alter the action that should be generated for each gate/trigger.
-
-```
-$ anchore gate --image ubuntu --editpolicy
-<editor opens with a list of current policies>
-```
+By default, anchore the triggers omitted by anchore gates will be evaluated against a default policy that ships with anchore, located in ~/.anchore/config/anchore_gate.policy.  In order to customize policies that are evaluated, you can either edit and store a custom policy for any given image, or you can specify a policy on the command-line during gate invocation.
 
 The format is a simple colon-separated list. The first column is the name of the gate. The second column is the trigger within the gate, and the third column is the suggested action based on the result of the trigger.
 
@@ -81,8 +112,29 @@ The format is a simple colon-separated list. The first column is the name of the
 
 It is important to note that the anchore command-line tool will not change its behavior based on the action that you specify for each gate/trigger.  These actions are intended for use by any external tooling in your pipeline that is responsible for determining the fitness of a container as it moves along from being built to ultimately being deployed.  Also note that the result of some gates are static (if a given container image ID has added a package, that trigger will not change until the container is rebuilt, at which point it will be re-analyzed and a new image ID will have been generated), but some gates output may change as conditions are updated (for example, the ANCHORESEC gate may not trigger today, but tomorrow a new CVE may have been published and the gate will start to emit a VULN trigger).  Because of this, you can use the anchore gate command as a 'gate' in your CI/CD pipeline, but you can also use the anchore gate command out-of-band to periodically re-check container images that have previously passed through the gates.
 
-As with all other anchore commands, that gate command can be called with '--json' or '--plain' for use in an automated environment that needs to parse the output and make decisions based on the anchore gate results.
+### Edit and Store a Policy 
 
+To edit the recommended actions that are generated when applying policy to gates for an individual image, run the following command which will open up an editor in your terminal (can be overridden by setting the EDITOR environment variable), and alter the action that should be generated for each gate/trigger.
+
+```
+$ anchore gate --image ubuntu --editpolicy
+<editor opens with a list of current policies>
+```
+
+Other stored image policy management options include '--rmpolicy' which will delete the stored policy and revert the policy for the image back to the anchore default, and '--listpolicy' which will output the currently stored policy for a given image.
+
+### Specify a Policy on the Command-line
+
+At any time, you can create a stand-alone policy file (formatted as described above) and pass it to anchore on the command-line, which will override both the default anchore policy and any policy that is stored per-image.  Once you have created a policy file, you can evaluate it with the following command:
+
+```
+# ls ./mypolicyfile.txt
+mypolicyfile.txt
+# anchore gate --image ubuntu --policy ./mypolicyfile.txt
+<normal anchore gate output>
+```
+
+If you wish to store a policy permanently for a given image, you can use the '--updatepolicy <policyfile>' option to read a policy from a file and store it as the policy for the specified image.
 
 ## Whitelisting
 

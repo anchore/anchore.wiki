@@ -30,13 +30,14 @@ or, if you would prefer to run the latest version of docker, follow the instruct
 
 * Install EPEL:
 ```
-yum install https://dl.fedoraproject.org/pub/epel/epel-release-latest-7.noarch.rpm
+yum install epel-release
 ```
 
 ### Ubuntu 15.10 and 16.04
 
 * Install Docker
 ```
+apt-get update
 apt-get install docker.io
 ```
 or, if you would prefer to run the latest version of docker, follow the instruction here: https://docs.docker.com/engine/installation/linux/ubuntulinux/
@@ -55,6 +56,7 @@ yum install anchore
 
 Ubuntu 16.04:
 ```
+apt-get update
 apt-get install apt-transport-https
 wget -O - https://repo.ancho.re/anchore/ubuntu/conf/anchore.gpg.key|apt-key add -
 echo "deb https://repo.ancho.re/anchore/ubuntu xenial main" > /etc/apt/sources.list.d/anchore.list
@@ -71,7 +73,7 @@ If you prefer to install directly from pip or from a source checkout, see below.
 CentOS 7:
 
 ```
-yum install https://dl.fedoraproject.org/pub/epel/epel-release-latest-7.noarch.rpm
+yum install epel-release
 yum install python-pip rpm-python dpkg
 pip install anchore
 ```
