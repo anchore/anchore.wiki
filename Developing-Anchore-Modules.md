@@ -1,5 +1,3 @@
-# Developing Anchore Modules
-
 Anchore has been designed to be easily extensible, allowing you to create your own analysis, policy gating and query modules without needing to alter the core anchore CLI tool itself.  In general, the types of modules that the anchore CLI supports fall into three catagories:
 
 * **Analyzers:** when a container image is analyzed by anchore (via the 'analyze' subcommand), the tool will execute a sequence of analyzer modules that are responsible for inspecting the given container and storing the results of the inspection for later use.  For example, one analyzer that ships with anchore discovers the list of packages that are installed in a container and stores the list for use later with gates and queries.
