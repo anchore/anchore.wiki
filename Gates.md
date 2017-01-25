@@ -161,4 +161,4 @@ Now, when you run 'anchore gate --image devbad', you will no longer see this par
 
 ## Next Steps
 
-Anchore has been designed for the inclusion of your own gates and policies for use within the framework.  To learn more about how to create your own gates and policies, see [[Developing Anchore Modules| Anchore-Module-Dev]].
+Anchore has been designed for the inclusion of your own gates and policies for use within the framework.  To learn more about how to create your own gates and policies, see [[Developing Anchore Modules| Developing-Anchore-Modules]].
