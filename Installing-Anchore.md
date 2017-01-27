@@ -50,7 +50,7 @@ There are several ways to install the Anchore command-line tools: from distro pa
 
 CentOS 7:
 ```
-yum install http://repo.ancho.re/anchore/1.0/centos/7/noarch/anchore-release-1.0.0-1.el7.centos.noarch.rpm
+yum install http://repo.ancho.re/anchore/1.1/centos/7/noarch/anchore-release-1.1.0-1.el7.centos.noarch.rpm
 yum install anchore
 ```
 
@@ -106,7 +106,7 @@ There are several containers hosted in dockerhub with Anchore pre-installed.  Fo
 
 ```docker pull anchore/cli:latest```
 
-* Anchore CLI specific version (ex: "vers" == "1.0.0"):
+* Anchore CLI specific version (ex: "vers" == "1.1.0"):
 
 ```docker pull anchore/cli:<vers>```
 
