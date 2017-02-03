@@ -50,7 +50,7 @@ There are several ways to install the Anchore command-line tools: from distro pa
 
 CentOS 7:
 ```
-yum install http://repo.ancho.re/anchore/1.0/centos/7/noarch/anchore-release-1.0.0-1.el7.centos.noarch.rpm
+yum install http://repo.ancho.re/anchore/1.1/centos/7/noarch/anchore-release-1.1.0-1.el7.centos.noarch.rpm
 yum install anchore
 ```
 
@@ -106,7 +106,7 @@ There are several containers hosted in dockerhub with Anchore pre-installed.  Fo
 
 ```docker pull anchore/cli:latest```
 
-* Anchore CLI specific version (ex: "vers" == "1.0.0"):
+* Anchore CLI specific version (ex: "vers" == "1.1.0"):
 
 ```docker pull anchore/cli:<vers>```
 
@@ -114,7 +114,7 @@ There are several containers hosted in dockerhub with Anchore pre-installed.  Fo
 
 ```docker pull anchore/cli:dev```
 
-Once any of these containers is available on your local system, you need to pass the docker socket through to the container when it is run:
+Anchore container requires access to local docker host for analyzing images. Once any of these container images is available on your local system, pass the docker socket through to the container when it is run. :
 
 ```
 docker run -d --name anchore_cli -v /var/run/docker.sock:/var/run/docker.sock anchore/cli:latest
@@ -129,7 +129,7 @@ The official Anchore page in dockerhub is [here.](https://hub.docker.com/r/ancho
 
 ### With Jenkins
 
-We have made available a plugin that is installable from any running Jenkins installation via the 'Manage Jenkins->Manage Plugins' jenkins web UI.  For the best information about how to get started with the jenkins plugin, see official Anchore plugin page [here.](https://wiki.jenkins-ci.org/display/JENKINS/Anchore+Container+Image+Scanner+Plugin)
+Anchore is available as a Jenkins plugin and can be used for CI testing with your existing or new Jenkins projects. It can be installed from the web UI of any running Jenkins installation, go to 'Manage Jenkins->Manage Plugins->Available' and look for 'Anchore Container Image Scanner Plugin'. For more information about how to get started with the Jenkins plugin, see official Anchore plugin page [here.](https://wiki.jenkins-ci.org/display/JENKINS/Anchore+Container+Image+Scanner+Plugin)
 
 ### Upgrade
 
@@ -168,6 +168,6 @@ docker pull anchore/cli:dev
 
 With Jenkins, when new plugin releases are available, you will be notified and guided though the upgrade via the jenkins plugin UI.
 
-## Getting Started
+## Next Steps
 
 Now that you have the Anchore command-line tools installed, go to the [[Getting Started|Getting-Started]] page to learn how to use them.

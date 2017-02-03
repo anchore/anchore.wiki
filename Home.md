@@ -6,10 +6,10 @@ Anchore has been designed to integrate transparently with typical developer work
 
 * [[Installation|Installing-Anchore]] - Learn how to install Anchore from packages, pip, source, pre-built containers, and via jenkins plugin.
 * [[Getting Started|Getting-Started]] - Learn some basic Anchore concepts and operation.
-* [[Analyzing Container Images|Analyzing-Containers]] - Learn how to use Anchore to analyze your own application containers.
+* [[Analyzing Container Images|Analyzing-Container-Images]] - Learn how to use Anchore to analyze your own application containers.
 * [[Applying Policy Gates|Gates]] - Learn about Anchore's "gate" concept.
 * [[Querying Container Images|Example-Queries]] - Many example query commands along with description and output. 
 * [[Developing Anchore Modules| Developing-Anchore-Modules]] - Learn how to create your own Anchore modules.
 * [[Command Reference|Command-Reference]] - Command Reference Guide
-* [[Communication|Anchore-Communication]] - Links and information about getting help, contributing to the project, and general discussion.
 
+To get in touch with us regarding contributions or help with Anchore tools, please go to [[Contact Anchore|Contact-Anchore]] page.

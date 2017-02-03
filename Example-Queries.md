@@ -1,5 +1,3 @@
-# Anchore Example Queries
-
 Anchore ships with a number of query modules that can be used to inspect analyzed container images, ranging from file level through to characteristics like known CVE vulnerabilities against installed packages.  In this document, we show examples of these queries.  Note that we're showing the default output format (table), but you can request JSON or plaintext output by passing in the 'anchore --json ...' and 'anchore --plain ...' options, respectively.
 
 As the list of query modules grows, you can always get the latest list of available queries by running the 'anchore query' command.
@@ -24,6 +22,10 @@ As the list of query modules grows, you can always get the latest list of availa
 |                      | 'all' to show all files                                     |
 | list-files           | params: <directory> <directory> ... help: use 'all' to show |
 |                      | all files                                                   |
+| list-gem-detail      | params: <package name> <package name> ... help: use 'all'   |
+|                      | to show all packages                                        |
+| list-gems            | params: <package name> <package name> ... help: use 'all'   |
+|                      | to show all packages                                        |
 | list-npm-detail      | params: <package name> <package name> ... help: use 'all'   |
 |                      | to show all packages                                        |
 | list-npms            | params: <package name> <package name> ... help: use 'all'   |
@@ -271,10 +273,57 @@ This query shows, for each base image, popular packages that have been added by 
 +--------------+-------------------+-------------------------+
 ```
 
+This query will show all Ruby Gem packages that were found installed in the analyzed container:
+
+```
+# anchore query --image ruby list-gems all
++--------------+-----------------------+-----------------+---------+-------------------------+
+| Image Id     | Repo Tags             | *Package Name   | Version | Location                |
++--------------+-----------------------+-----------------+---------+-------------------------+
+| 936395c9ae10 | docker.io/ruby:latest | test-unit       | 3.1.5   | /usr/local/lib/ruby/gem |
+|              |                       |                 |         | s/2.3.0/specifications  |
+|              |                       |                 |         | /test-                  |
+|              |                       |                 |         | unit-3.1.5.gemspec      |
+| 936395c9ae10 | docker.io/ruby:latest | rubygems-update | 2.6.8   | /usr/local/lib/ruby/gem |
+|              |                       |                 |         | s/2.3.0/specifications  |
+|              |                       |                 |         | /rubygems-              |
+|              |                       |                 |         | update-2.6.8.gemspec    |
+| 936395c9ae10 | docker.io/ruby:latest | rdoc            | 4.2.1   | /usr/local/lib/ruby/gem |
+|              |                       |                 |         | s/2.3.0/specifications/ |
+|              |                       |                 |         | default/rdoc-4.2.1.gems |
+|              |                       |                 |         | pec                     |
+| 936395c9ae10 | docker.io/ruby:latest | rake            | 10.4.2  | /usr/local/lib/ruby/gem |
+|              |                       |                 |         | s/2.3.0/specifications/ |
+|              |                       |                 |         | rake-10.4.2.gemspec     |
+...
+...
+```
+This query will list Gems, but with more detail about each installed package:
+
+```
+# anchore query --image ruby list-gem-detail all
++--------------+----------------+--------------+---------+----------------+----------------+---------------+----------------+
+| Image Id     | Repo Tags      | Package Name | Version | Origin         | Source         | License       | Location       |
++--------------+----------------+--------------+---------+----------------+----------------+---------------+----------------+
+| 936395c9ae10 | docker.io/ruby | bundler      | 1.13.6  | André Arko     | http://bundler | MIT           | /usr/local/lib |
+|              | :latest        |              |         | Samuel Giddins | .io            |               | /ruby/gems/2.3 |
+|              |                |              |         |                |                |               | .0/specificati |
+|              |                |              |         |                |                |               | ons/bundler-1. |
+|              |                |              |         |                |                |               | 13.6.gemspec   |
+| 936395c9ae10 | docker.io/ruby | rubygems-    | 2.6.8   | Jim Weirich    | https://rubyge | Ruby MIT      | /usr/local/lib |
+|              | :latest        | update       |         | Chad Fowler    | ms.org         |               | /ruby/gems/2.3 |
+|              |                |              |         | Eric Hodel     |                |               | .0/specificati |
+|              |                |              |         |                |                |               | ons/rubygems-u |
+|              |                |              |         |                |                |               | pdate-2.6.8.ge |
+|              |                |              |         |                |                |               | mspec          |
+...
+...
+```
+
 This query will show all Node Package Manager (NPM) packages that were found installed in the analyzed container:
 
 ```
-# anchore query --image node list-npms all | more
+# anchore query --image node list-npms all
 +--------------+-----------------------+------------------------------+---------+------------------------------------------+
 | Image Id     | Repo Tags             | *Package Name                | Version | Location                                 |
 +--------------+-----------------------+------------------------------+---------+------------------------------------------+
@@ -284,6 +333,8 @@ This query will show all Node Package Manager (NPM) packages that were found ins
 |              |                       |                              |         | valid/node_modules/xtend/package.json    |
 | f5eca816b45d | docker.io/node:latest | write-file-atomic            | 1.2.0   | /usr/local/lib/node_modules/npm/node_mod |
 |              |                       |                              |         | ules/write-file-atomic/package.json      |
+...
+...
 ```
 
 This query will list NPMs, but with more detail about each installed package:

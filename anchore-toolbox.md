@@ -14,7 +14,7 @@ Subcommands operate on the specified image passed in as --image <imgid>
 
 Name | Description
 ---- | -----------
-`--image <imageid>` | Process specified image ID  [required]
+`--image <imageid>` | Process specified image ID
 `--help` | Show this message and exit.
 
 ### Commands
@@ -24,6 +24,7 @@ Name | Description
 `delete` | Delete input image(s) from the Anchore DB
 `export` | Export image anchore data to a JSON file.
 `import` | Import image anchore data from a JSON file.
+`kubesync` | Communicate with kubernetes deployment via...
 `setup-module-dev` | Setup a module development environment
 `show` | Show image summary information
 `show-analyzer-status` | Show analyzer status for specified image

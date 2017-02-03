@@ -14,7 +14,6 @@
 
 [[anchore-audit-report|anchore-audit-report]]
 
-
 ## Anchore Data Feeds Operations
 
 [[anchore-feeds|anchore-feeds]]
@@ -43,6 +42,10 @@
 
 [[anchore-system-status|anchore-system-status]]
 
+[[anchore-system-importdb|anchore-system-importdb]]
+
+[[anchore-system-exportdb|anchore-system-exportdb]]
+
 [[anchore-login|anchore-login]]
 
 [[anchore-logout|anchore-logout]]
@@ -52,3 +55,7 @@
 ## Anchore Toolbox Operations
 
 [[anchore-toolbox|anchore-toolbox]]
+
+[[anchore-toolbox-delete|anchore-toolbox-delete]]
+
+[[anchore-toolbox-import|anchore-toolbox-import]]

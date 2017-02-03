@@ -19,6 +19,6 @@ There is a discussion forum that you can join to post developer topics, feature 
 https://groups.google.com/a/anchore.com/d/forum/dev
 ```
 
-## Contributing
+## Contributions
 
-We encourage contributions to any part of the open-source Anchore command-line tool, whether they be to the tool framework itself or as individual analyzer/gate or query modules that can be dropped in to existing anchore installations - for the license/contribution information, please see the LICENSE and CONTRIBUTING documents in the main github anchore project page.
+We encourage contributions to any part of the open-source Anchore command-line tool, whether they are changes to the tool framework itself or individual analyzer/gate or query modules that can be dropped in to existing anchore installations. For the license/contribution information, please see the LICENSE and CONTRIBUTING documents in the main github anchore project page.

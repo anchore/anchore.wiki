@@ -1,6 +1,4 @@
-# Analyzing Container Images
-
-When you first initialize anchore (using the 'sync catalog' operation), the system is seeded with pre-analyzed container image data for the images to which you have subscribed.  In this document, we demonstrate how to next use the Anchore command-line tool to analyze your own container images, adding their data to the sum of container image data that the anchore tool has access to in order to perform future policy gating and query actions.  Analyzing images is very simple, and can be done either on an individual container image/Dockerfile or a batch of container images/Dockerfiles listed in a file.
+When you first initialize Anchore (using the 'feeds sync' operation), the system is populated with data from all the subscribed feeds. In this wiki, we demonstrate how to use the Anchore command-line tool to analyze your own container images, and generate data that the anchore tool utilizes to perform future policy evaluation and query execution. Analyzing images is very simple, and can be done either on an individual container image/Dockerfile or a batch of container images/Dockerfiles listed in a file.
 
 ## Create Container Images
 
@@ -41,8 +39,9 @@ Analyzing image: devgood
 12532c73da04: evaluating policies ...
 12532c73da04: evaluated.
 ```
+*Note: If you are running Anchore in a container, copy the Dockerfile to the Anchore container. Use this path with --dockerfile option.*
 
-Now, we can inspect the new image with all of the anchore queries, like we did with the anchore base images from the previous section:
+Now, we can inspect the new image with any of the anchore queries. For instance below is a query for checking if dpkg and wget packages are included in the container image and getting their version information:
 
 ```
 $ anchore query --image devgood has-package dpkg wget
@@ -56,7 +55,7 @@ $ anchore query --image devgood has-package dpkg wget
 +--------------+----------------+------------+---------+----------------+
 ```
 
-Another interesting query is shown below, where we can see how the new application container image (devgood) compares to its base image (ubuntu:latest) from which it was derived (see the FROM line in the Dockerfile we used to build the devgood image):
+Another interesting query is finding how the new application container image (devgood) compares to its base image (ubuntu:latest) from which it was derived (see the FROM line in the Dockerfile we used to build the devgood image). Results of the query are shown below:
 
 ```
 $ anchore query --image devgood show-pkg-diffs base
@@ -105,5 +104,5 @@ $ anchore analyze --force --image devgood --dockerfile ~/devgood/Dockerfile
 
 ## Next Steps
 
-Now that Anchore has built up a database of both Anchore base images and your own application images, you can move on to perform queries, and use the anchore 'gate' mechanism to apply policies and evaluate the status of analyzed images.
+Now that Anchore analysis has built up a database of your application images, learn about [[Gates|Gates]] for applying policies to evaluate the status of analyzed images. If you are looking for more Anchore queries, see [[Example Queries|Example-Queries]]. 
 

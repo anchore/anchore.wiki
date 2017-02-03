@@ -102,7 +102,7 @@ As with all other anchore commands, that gate command can also be called with '-
 
 ## Specifying Per-Image Gate Policies
 
-By default, anchore the triggers omitted by anchore gates will be evaluated against a default policy that ships with anchore, located in ~/.anchore/config/anchore_gate.policy.  In order to customize policies that are evaluated, you can either edit and store a custom policy for any given image, or you can specify a policy on the command-line during gate invocation.
+Triggers emitted by anchore gates will be evaluated against a default policy that ships with anchore, located in ~/.anchore/config/anchore_gate.policy.  In order to customize policies that are evaluated, you can either edit and store a custom policy for any given image, or you can specify a policy on the command-line during gate invocation.
 
 The format is a simple colon-separated list. The first column is the name of the gate. The second column is the trigger within the gate, and the third column is the suggested action based on the result of the trigger.
 
@@ -138,7 +138,80 @@ If you wish to store a policy permanently for a given image, you can use the '--
 
 ## Whitelisting
 
-There may be times when anchore is generating a STOP/WARN action after applying an image's policy to the output of the executed gates, but you may temporarily wish to omit a particular gate/trigger from the result of the 'anchore gate' command.  Anchore includes an option that lets you control the output at a fine level, per container image:
+There may be times when anchore is generating a STOP/WARN action after applying an image's policy to the output of the executed gates, but you may temporarily wish to omit a particular gate/trigger from the result of the 'anchore gate' command.  Anchore includes an two ways that let you control the policy evaluation - globally, or per container image ID:
+
+### Global Whitelisting
+
+If you have determined that some particular trigger is one that you would always like for anchore to ignore, anchore supported the ability to specify a global whitelist.  The global whitelist is specified as a file that contains lines that have the gate name and trigger ID separated by whitespace.  In order to construct a global whitelist, you must first determine the gate name/trigger ID pair that you would like to whitelist.  To see a list of triggerIDs:
+
+```
+$ anchore gate --image devbad --show-triggerids
+e5fd0dcde95f: evaluating policies ...
+e5fd0dcde95f: evaluated.
++--------------+---------------+----------------+------------+------------+---------------------------+-------------+
+| Image Id     | Repo Tag      | Trigger Id     | Gate       | Trigger    | Check Output              | Gate Action |
++--------------+---------------+----------------+------------+------------+---------------------------+-------------+
+| e5fd0dcde95f | devbad:latest | RHSA-2017:0062 | ANCHORESEC | VULNHIGH   | High Vulnerability found  | STOP        |
+|              |               |                |            |            | in package - bind-license |             |
+|              |               |                |            |            | (RHSA-2017:0062 - https:/ |             |
+|              |               |                |            |            | /rhn.redhat.com/errata/RH |             |
+|              |               |                |            |            | SA-2017-0062.html)        |             |
+| e5fd0dcde95f | devbad:latest | RHSA-2016:2972 | ANCHORESEC | VULNMEDIUM | Medium Vulnerability      | WARN        |
+|              |               |                |            |            | found in package - vim-   |             |
+|              |               |                |            |            | minimal (RHSA-2016:2972 - |             |
+|              |               |                |            |            | https://rhn.redhat.com/er |             |
+|              |               |                |            |            | rata/RHSA-2016-2972.html) |             |
+| e5fd0dcde95f | devbad:latest | N/A            | FINAL      | FINAL      |                           | STOP        |
++--------------+---------------+----------------+------------+------------+---------------------------+-------------+
+```
+
+Once you have decided on a gatename/triggerId pair that you would like to globally whitelist, create a file that contains this information (lets use the gate name "ANCHORESEC" and triggerId "RHSA-2017:0062" from the above output as an example), and then pass it to anchore during gate evaluation:
+
+```
+$ echo "ANCHORESEC RHSA-2017:0062" > ./my_global_whitelist.txt
+$ anchore gate --image devbad --global-whitelist ./my_global_whitelist.txt
+5fd0dcde95f: evaluating policies ...
+e5fd0dcde95f: evaluated.
++--------------+---------------+------------+------------+-------------------------------+-------------+
+| Image Id     | Repo Tag      | Gate       | Trigger    | Check Output                  | Gate Action |
++--------------+---------------+------------+------------+-------------------------------+-------------+
+| e5fd0dcde95f | devbad:latest | ANCHORESEC | VULNMEDIUM | Medium Vulnerability found in | WARN        |
+|              |               |            |            | package - vim-minimal         |             |
+|              |               |            |            | (RHSA-2016:2972 - https://rhn |             |
+|              |               |            |            | .redhat.com/errata/RHSA-2016- |             |
+|              |               |            |            | 2972.html)                    |             |
+| e5fd0dcde95f | devbad:latest | FINAL      | FINAL      |                               | WARN        |
++--------------+---------------+------------+------------+-------------------------------+-------------+
+```
+
+Now that the gate/triggerId has been whitelisted, anchore will skip using that trigger do arrive at its final gate value (note that the final action is now 'WARN' instead of 'STOP', since we have whitelisted the trigger that was causing the final action to be determined as 'STOP').  If you would like to see all triggers regardless of whether or not they have been whitelisted, you can pass the '--show-whitelisted' option to anchore which will cause it to add another column with the whitelist type listed (even though the trigger will still not be used for anchore to arrive at its final gate action determination):
+
+```
+$ anchore gate --image devbad --global-whitelist ./my_global_whitelist.txt --show-whitelisted
+e5fd0dcde95f: evaluating policies ...
+e5fd0dcde95f: evaluated.
++--------------+---------------+------------+------------+---------------------------+-------------+-------------+
+| Image Id     | Repo Tag      | Gate       | Trigger    | Check Output              | Gate Action | Whitelisted |
++--------------+---------------+------------+------------+---------------------------+-------------+-------------+
+| e5fd0dcde95f | devbad:latest | ANCHORESEC | VULNHIGH   | High Vulnerability found  | STOP        | global      |
+|              |               |            |            | in package - bind-license |             |             |
+|              |               |            |            | (RHSA-2017:0062 - https:/ |             |             |
+|              |               |            |            | /rhn.redhat.com/errata/RH |             |             |
+|              |               |            |            | SA-2017-0062.html)        |             |             |
+| e5fd0dcde95f | devbad:latest | ANCHORESEC | VULNMEDIUM | Medium Vulnerability      | WARN        | none        |
+|              |               |            |            | found in package - vim-   |             |             |
+|              |               |            |            | minimal (RHSA-2016:2972 - |             |             |
+|              |               |            |            | https://rhn.redhat.com/er |             |             |
+|              |               |            |            | rata/RHSA-2016-2972.html) |             |             |
+| e5fd0dcde95f | devbad:latest | FINAL      | FINAL      |                           | WARN        | none        |
++--------------+---------------+------------+------------+---------------------------+-------------+-------------+
+```
+
+If you would like to store a global whitelist to be used by default, without specifying the whitelist file for each call to 'anchore gate', you can store your whitelist in ~/.anchore/conf/anchore_global.whitelist.  If a default global whitelist exists, and a global whitelist is also specified on the command-line, the command-line version of the global whitelist will override the default entirely.
+
+### Per-image Whitelisting
+
+There may be cases when you would prefer to have very fine-grained control over particular image gate triggers during gate evaluation.  Anchore supports the ability to specify a whitelist per-imageId, for fine grained control.  In order to set up a per-imageId whitelist, you have to first run an anchore gate against a policy at least once, and then you can view and modify the per-image trigger output details using the following procedure:
 
 ```
 $ anchore gate --image devbad --whitelist
@@ -151,7 +224,7 @@ As long as there are current STOP or WARN actions being triggered, you will see 
 {"action": "STOP", "output": "Dockerfile exposes port 80 which is not in policy file ALLOWEDPORTS list", "trigger": "EXPOSE", "check": "DOCKERFILECHECK", "imageId": "db688f102aeb33f316cd8d38a70423091a1c12942e641f2c450029d6d58d48b9"}
 ```
 
-If you wish to temporarily (or permanently) silent this particular policy evaluation result, simply comment the line out by placing a '#' in front of the line, and save the file:
+If you wish to temporarily (or permanently) silence this particular policy evaluation result, simply comment the line out by placing a '#' in front of the line, and save the file:
 
 ```
 #{"action": "STOP", "output": "Dockerfile exposes port 80 which is not in policy file ALLOWEDPORTS list", "trigger": "EXPOSE", "check": "DOCKERFILECHECK", "imageId": "db688f102aeb33f316cd8d38a70423091a1c12942e641f2c450029d6d58d48b9"}
@@ -161,4 +234,4 @@ Now, when you run 'anchore gate --image devbad', you will no longer see this par
 
 ## Next Steps
 
-Anchore has been designed for the inclusion of your own gates and policies for use within the framework.  To learn more about how to create your own gates and policies, see [[Developing Anchore Modules| Developing-Anchore-Modules]].
+Anchore has been designed for the inclusion of your own gates and policies for use within the framework.  To learn more about how to create your own gates and policies, see [[Developing Anchore Modules| Anchore-Module-Dev]].
