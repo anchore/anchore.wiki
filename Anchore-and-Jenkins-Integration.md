@@ -8,7 +8,7 @@ A developer commits code into the source code management system. This change tri
 
 In the typical workflow this container image is then run through automated testing. If an image does not meet your organization’s requirements for security or compliance then it makes little sense to invest the time required to perform automated tests on the image, it would be better to “learn fast” by failing the build and returning the appropriate reports back to the developer to allow the issue to be addressed.
 
-**image 1**
+[[images/jenkins/image_1.png]]
 
 Anchore has published a plugin for Jenkins which, along with Anchore’s open source engine or Enterprise offering, allows container analysis and governance to be added quickly into the CI/CD process.
 
@@ -58,21 +58,21 @@ server.
 
 From the main Jenkins menu select Manage Jenkins
 
-**image 2**
+[[images/jenkins/image_2.png]]
 
 Next select Manage Plugins
 
-**image 3**
+[[images/jenkins/image_3.png]]
 
 Click on the Available tab and scroll down to select “Anchore Container Image Scanner Plugin” and click on “Install without restart”.
 
-**image 4**
+[[images/jenkins/image_4.png]]
 
 ## Step 4: Configure Anchore Plugin.
 
 From the Manage Jenkins menu select Configure System.
 
-**image 5**
+[[images/jenkins/image_5.png]]
 
 Scroll down to the Anchore Configuration section.
 
@@ -84,7 +84,7 @@ The default container name of `jenkins_anchore` can be left unchanged.
 
 If you wish to use a local data volume, that we created in step 2, the directory name should be entered in the _Local Data Volume_ field.
 
-**image 6**
+[[images/jenkins/image_6.png]]
 
 Click on the Apply button and these changes will be saved.
 
@@ -98,15 +98,14 @@ I have an existing project that already builds a container for my project.
 
 In this project the container is built using a simple _execute shell_ build step.
 
-**image 7**
+[[images/jenkins/image_7.png]]
 
 This project includes a simple Dockerfile in the project’s workspace and as part of the build step a unique tag is constructed based on the current date and time.
 We will add one extra line to the build step which will create a file called anchore_images in the project workspace.
 
-**image 8**
+[[images/jenkins/image_8.png]]
 
 The anchore_images file contains a line for each image that should be scanned.
-
 
 The line has two entries: the image repo:tag and the path to the Dockerfile.
 
@@ -122,8 +121,8 @@ Next we need to add a build step to call the Anchore analysis and inspection pha
 
 Click on _Add Build Step_ and select Anchore Container Image Scanner
 
-**image 9**
-**image 10**
+[[images/jenkins/image_8.png]]
+[[images/jenkins/image_9.png]]
 
 After selecting the Anchore Container Image Scanner entry a new dialog will be displayed.
 
@@ -131,21 +130,20 @@ Leave all options as default and save the Project. After the initial build we wi
 
 You are now ready to build your project.
 
-**image 11 (build now)**
+[[images/jenkins/image_11.png]]
 
 Once the build has completed you will  either be presented with a failed build or a successful build.
 
 In the first example the build has successfully completed and the developer will most likely continue on without looking at the output of Anchore’s analysis.
 
-**image 12**
+[[images/jenkins/image_12.png]]
 
 In the next example the build has failed because Anchore policy evaluation module concluded that the build would violate the organization’s policies.
 
 At the bottom of the build report you can see a new option Anchore Report which will allow the developer to view details of the build and policy evaluation.
 
-**image 13**
-
-**image 14**
+[[images/jenkins/image_13.png]]
+[[images/jenkins/image_14.png]]
 
 Clicking on the Anchore report brings up detailed information about the evaluation of the policy.
 
@@ -155,7 +153,7 @@ An Anchore policy uses the concept of Gates which are tests that are performed o
 
 By default the Anchore plugins will fail a build on a STOP result but not on a WARN however that can be overridden in the configuration of the Anchore build step.
 
-**image 15**
+[[images/jenkins/image_15.png]]
 
 The default policy contains the following checks:
 
@@ -179,11 +177,11 @@ The default policy contains the following checks:
 - ANCHORESEC:UNSUPPORTEDDISTRO:WARN
 ```
 
-[https://github.com/anchore/anchore/wiki/Gates](https://github.com/anchore/anchore/wiki/Gates) contains extensive details about gates and policies.
+The [[Gates]] page contains extensive details about gates and policies.
 
 You can place your own custom policy in the workspace of the project and configure the name of this file in the Anchore Build step dialog. By default Anchore will look for a file named `anchore_policy` if this is not found the default policy is used.
 
-**image 16 - policy file **
+[[images/jenkins/image_16.png]]
 
 The default policy will issue a warning if any medium level CVEs are found in the image
 
