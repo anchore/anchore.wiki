@@ -4,70 +4,103 @@ As the list of query modules grows, you can always get the latest list of availa
 
 ```
 # anchore query
-+----------------------+-------------------------------------------------------------+
-| Query                | Help String                                                 |
-+----------------------+-------------------------------------------------------------+
-| get-retrieved-files  | params: <source_filename> <destination_dir> ... help:       |
-|                      | Extract <source_filename> from stored files and copy to     |
-|                      | local host at <destination_dir>/<source_filename>.  Use     |
-|                      | 'all' as <source_filename> to extract all stored files into |
-|                      | <destination_dir>                                           |
-| has-final-gateaction | params: <STOP|WARN|GO> <STOP|WARN|GO> ... help: use 'all'   |
-|                      | to show all trigger/actions                                 |
-| has-gateaction       | params: <STOP|WARN|GO> <STOP|WARN|GO> ... help: use 'all'   |
-|                      | to show all trigger/actions                                 |
-| has-package          | params: <package> <package> ... help: search input image(s) |
-|                      | for specified <package> installations                       |
-| list-files-detail    | params: <directory prefix> <directory prefix> ... help: use |
-|                      | 'all' to show all files                                     |
-| list-files           | params: <directory> <directory> ... help: use 'all' to show |
-|                      | all files                                                   |
-| list-gem-detail      | params: <package name> <package name> ... help: use 'all'   |
-|                      | to show all packages                                        |
-| list-gems            | params: <package name> <package name> ... help: use 'all'   |
-|                      | to show all packages                                        |
-| list-npm-detail      | params: <package name> <package name> ... help: use 'all'   |
-|                      | to show all packages                                        |
-| list-npms            | params: <package name> <package name> ... help: use 'all'   |
-|                      | to show all packages                                        |
-| list-packages        | params: <package name> <package name> ... help: use 'all'   |
-|                      | to show all packages                                        |
-| list-retrieved-files | params: all | <file> <file> ... help: produce a list of all |
-|                      | files that have been successfully retrieved and stored      |
-|                      | during analysis of this image.  Files listed here can be    |
-|                      | used as input to the get-retrieved-files query.             |
-| show-distro          | params: <distro> <distro> ... help: Shows the               |
-|                      | distro/version that the container image is based on - use   |
-|                      | 'all' for all or specify a string to filter the results.    |
-| show-file-diffs      | params: <image ID to compare to> <another image ID>         |
-|                      | exclude=</some/path> exclude=</some/other/path> ... help:   |
-|                      | use 'base' as an imageId for comparison against base image, |
-|                      | and exclude=</some/path> to exclude results that begin with |
-|                      | the supplied path string                                    |
-| show-layer-info      | params: all | onlyimage ... help: shows dockerfile lines,   |
-|                      | associated layer IDs, and layer sizes.  If 'onlyimage' is   |
-|                      | given, layers inherited from parent images are not          |
-|                      | displayed.                                                  |
-| show-pkg-diffs       | params: <image ID to compare to> <another image ID> ...     |
-|                      | help: use 'base' to compare against base image              |
-| base-status          | params: <base image ID> <base image ID> ... help: use 'all' |
-|                      | to show all base image IDs                                  |
-| common-packages      | params: <base image ID> <base image ID> ... help: use 'all' |
-|                      | to show all base image IDs                                  |
-| cve-scan-simple      | params: <Low|Medium|High|Critical|Unknown|Negligible>       |
-|                      | <another level> ... help: use 'all' to scan for all         |
-|                      | severity levels                                             |
-| cve-scan             | params: <Low|Medium|High|Critical|Unknown|Negligible>       |
-|                      | <another level> ... help: use 'all' to scan for all         |
-|                      | severity levels                                             |
-| distro-bins          | params: <all|summary> ... help: use 'all' to show distros   |
-|                      | by version, use 'summarize' to show distro count with any   |
-|                      | version                                                     |
-| size-bins            | params: <default>| binmax0 binmax1 binmax2 ... binmaxN      |
-|                      | help: use 'default' for default bins, otherwith specify a   |
-|                      | list of integers starting with 0 to define custom bins.     |
-|                      | ex: 0 10 100 200                                            |
-+----------------------+-------------------------------------------------------------+
++------------------------------+---------------------------------------------------------+
+| Query                        | Help String                                             |
++------------------------------+---------------------------------------------------------+
+| get-retrieved-files          | params: <source_filename> <destination_dir> ... help:   |
+|                              | Extract <source_filename> from stored files and copy to |
+|                              | local host at <destination_dir>/<source_filename>.  Use |
+|                              | 'all' as <source_filename> to extract all stored files  |
+|                              | into <destination_dir>                                  |
+| has-final-gateaction         | params: <STOP|WARN|GO> <STOP|WARN|GO> ... help: use     |
+|                              | 'all' to show all trigger/actions                       |
+| has-gateaction               | params: <STOP|WARN|GO> <STOP|WARN|GO> ... help: use     |
+|                              | 'all' to show all trigger/actions                       |
+| has-package                  | params: <package> <package> ... help: search input      |
+|                              | image(s) for specified <package> installations          |
+| list-files-detail            | params: <directory prefix> <directory prefix> ... help: |
+|                              | use 'all' to show all files                             |
+| list-files                   | params: <directory> <directory> ... help: use 'all' to  |
+|                              | show all files                                          |
+| list-gem-detail              | params: <package name> <package name> ... help: use     |
+|                              | 'all' to show all packages                              |
+| list-gems                    | params: <package name> <package name> ... help: use     |
+|                              | 'all' to show all packages                              |
+| list-npm-detail              | params: <package name> <package name> ... help: use     |
+|                              | 'all' to show all packages                              |
+| list-npms                    | params: <package name> <package name> ... help: use     |
+|                              | 'all' to show all packages                              |
+| list-packages                | params: <package name> <package name> ... help: use     |
+|                              | 'all' to show all packages                              |
+| list-retrieved-files         | params: all | <file> <file> ... help: produce a list of |
+|                              | all files that have been successfully retrieved and     |
+|                              | stored during analysis of this image.  Files listed     |
+|                              | here can be used as input to the get-retrieved-files    |
+|                              | query.                                                  |
+| show-distro                  | params: <distro> <distro> ... help: Shows the           |
+|                              | distro/version that the container image is based on -   |
+|                              | use 'all' for all or specify a string to filter the     |
+|                              | results.                                                |
+| show-layer-info              | params: all | onlyimage ... help: shows dockerfile      |
+|                              | lines, associated layer IDs, and layer sizes.  If       |
+|                              | 'onlyimage' is given, layers inherited from parent      |
+|                              | images are not displayed.                               |
+| list-content-search-matches  | params: <filename> <filename> ... help: use 'all' to    |
+|                              | show all content search match filenames                 |
+| list-image-attrs             | params: all ... help: list summary information about    |
+|                              | image(s)                                                |
+| list-package-detail          | params: <package name> <package name> ... help: use     |
+|                              | 'all' to show all packages                              |
+| list-package-licenses        | params: <license string> <license string> ... help: use |
+|                              | 'all' to show all package/licenses                      |
+| show-dockerfile              | params: all help: shows dockerfile lines.               |
+| show-familytree              | params: all help: shows dockerfile lines.               |
+| show-file-diffs              | params: <image ID to compare to> <another image ID>     |
+|                              | exclude=</some/path> exclude=</some/other/path> ...     |
+|                              | help: use 'base' as an imageId for comparison against   |
+|                              | base image, and exclude=</some/path> to exclude results |
+|                              | that begin with the supplied path string                |
+| show-layers                  | params: all help: shows image layer IDs                 |
+| show-non-packaged-files-diff | params: <all|directory depth> <path prefix>             |
+|                              | <base|compare image ID> exclude=</some/path>            |
+|                              | exclude=</some/other/path> ... help: <directory depth>  |
+|                              | parameter is the depth of the directory search -        |
+|                              | (default is 'all').  <path prefix> will filter any      |
+|                              | result that does not begin with the supplied prefix     |
+|                              | (default is '/').  <base|compare image ID> is either    |
+|                              | 'base' or a specific image ID that will be used to      |
+|                              | compare against (default is 'base').                    |
+|                              | exclude=</some/path> will filter out any result that    |
+|                              | begins with </some/path> and can be supplied multiple   |
+|                              | times.                                                  |
+| show-non-packaged-files      | params: <all|directory depth> <path prefix>             |
+|                              | exclude=</some/path> exclude=</some/other/path> ...     |
+|                              | help: <directory depth> parameter is the depth of the   |
+|                              | directory search - (default is 'all').  <path prefix>   |
+|                              | will filter any result that does not begin with the     |
+|                              | supplied prefix (default is '/').  exclude=</some/path> |
+|                              | will filter out any result that begins with             |
+|                              | </some/path> and can be supplied multiple times.        |
+| show-pkg-diffs               | params: <image ID to compare to> <another image ID> ... |
+|                              | help: use 'base' to compare against base image          |
+| base-status                  | params: <base image ID> <base image ID> ... help: use   |
+|                              | 'all' to show all base image IDs                        |
+| size-bins                    | params: <default>| binmax0 binmax1 binmax2 ... binmaxN  |
+|                              | help: use 'default' for default bins, otherwith specify |
+|                              | a list of integers starting with 0 to define custom     |
+|                              | bins.  ex: 0 10 100 200                                 |
+| common-packages              | params: <base image ID> <base image ID> ... help: use   |
+|                              | 'all' to show all base image IDs                        |
+| cve-scan-simple              | params: <Low|Medium|High|Critical|Unknown|Negligible>   |
+|                              | <another level> ... help: use 'all' to scan for all     |
+|                              | severity levels                                         |
+| cve-scan                     | params: <Low|Medium|High|Critical|Unknown|Negligible>   |
+|                              | <another level> ... help: use 'all' to scan for all     |
+|                              | severity levels                                         |
+| distro-bins                  | params: <all|summary> ... help: use 'all' to show       |
+|                              | distros by version, use 'summarize' to show distro      |
+|                              | count with any version                                  |
++------------------------------+---------------------------------------------------------+
 
 ```
 
