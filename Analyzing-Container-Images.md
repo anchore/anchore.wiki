@@ -2,7 +2,7 @@ When you first initialize Anchore (using the 'feeds sync' operation), the system
 
 ## Create Container Images
 
-To get started, lets take an example Dockerfile and quickly build a docker image.  This example assumes that you have subscribed to the 'ubuntu' container with 'anchore subscriptions add ubuntu; anchore sync catalog' from the previous section.
+To get started, lets take an example Dockerfile and quickly build a docker image.
 
 ```
 $ cd ~/devgood/
