@@ -19,4 +19,5 @@ Name | Description
 `exportdb` | Export all anchore images to JSON files
 `importdb` | Import a previously exported anchore DB
 `restore` | Restore an anchore installation from a previously backed up tar file.
+`show-schemas` | Show anchore document schemas.
 `status` | Show system status.

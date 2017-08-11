@@ -61,7 +61,7 @@ Name | Description
 `--dockerfile <file>` | Dockerfile of the image to analyze.
 `--imagetype <typetext>` | Specify the type of image that is being analyzed (use "none" if unknown).
 `--skipgates` | Do not run gates as part of analysis.
-`--layerstrategy` | <NoIntermediates,All,BaseOnly,FirstLast> Name of strategy to use for analyzing images in the history of the requested images. Identified by parentIds/imageid in "docker history" output.
+`--layerstrategy [NoIntermediates|All|BaseOnly|FirstLast] Name of strategy to use for analyzing images in the history of the requested images. Identified by parentIds/imageid in `docker history` output.
 `--excludefile <file>` | Name of file containing images to exclude during analysis. Each line is an image name/id
 `--extended-help` | Show extended help content, similar to manpage, and exit.
 `--help` | Show this message and exit.

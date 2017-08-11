@@ -32,6 +32,12 @@
 
 [[anchore-gate|anchore-gate]]
 
+[[anchore-policybundle|anchore-policybundle]]
+
+[[anchore-policybundle-sync|anchore-policybundle-sync]]
+
+[[anchore-policybundle-show|anchore-policybundle-show]]
+
 ## Anchore System Operations
 
 [[anchore-system|anchore-system]]

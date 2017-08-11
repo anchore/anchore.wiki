@@ -1,6 +1,3 @@
-**NOTICE: Anchore CLI versions < 1.1.1 may produce duplicate CVE results in the output of the cve-scan and cve-scan-simple queries, as well as the ANCHORESEC gate.  To ensure the most accurate CVE results from anchore, please upgrade anchore to version >= 1.1.1**
-
-
 Anchore is a set of tools to provide visibility, transparency, and control of your container environment. It consists of two parts: a web service hosted by Anchore Inc., and a set of open source command-line query tools. The hosted service selects and analyzes popular container images from DockerHub and other sources, and provides this metadata as a service to the on-premise command-line tools.
 
 With these tools, you can perform a number of different kinds of queries on your container environment. You can search for the existence of packages, examine changes to files and package status, view security vulnerabilities that may impact your environment, etc.

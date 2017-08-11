@@ -90,6 +90,7 @@ Name | Description
 `gate` | Perform and view gate evaluation on selected images
 `login` | Log in to the Anchore service.
 `logout` | Log out of the Anchore service.
+`policybundle` | Manage syncing your stored policy bundles.
 `query` | Run specified query (leave blank to show list).
 `system` | System level operations.
 `toolbox` | Useful tools and operations on images and containers

@@ -65,6 +65,10 @@ Name | Description
 `--listpolicy` | List the current gate policy for specified image(s).
 `--updatepolicy <file>` | Store the input gate policy file as the policy for specified image(s).
 `--policy <file>` | Use the specified policy file instead of the default.
+`--run-bundle` | Evaluate using an anchore policy bundle (see "anchore policybundle sync" to get your bundle from anchore.io)
+`--bundlefile <file>` | Use the specified bundle JSON from specified file instead of the stored bundle from "anchore policybundle sync".
+`--usetag <imagetag>` | User the specified tag to evaluate the input image when using --run-bundle
+`--resultsonly` | With --run-bundle, show only evaluation results (same as regular gate output)
 `--show-gatehelp` | Show all gate names, triggers, and params that can be used to build an anchore policy
 `--show-policytemplate` | Generate policy template based on all installed gate/triggers
 `--whitelist` | Edit evaluated gate triggers and optionally whitelist them.
