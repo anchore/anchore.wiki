@@ -1,15 +1,13 @@
-Anchore is a set of tools to provide visibility, transparency, and control of your container environment. It consists of two parts: a web service hosted by Anchore Inc., and a set of open source command-line query tools. The hosted service selects and analyzes popular container images from DockerHub and other sources, and provides this metadata as a service to the on-premise command-line tools.
+Anchore is a set of tools that provides visibility, transparency, and control of your container environment.  With anchore, users can analyze, inspect, perform security scans, and apply custom policies to container images within a CI/CD build system, or used/integrated directly into your container environment.
 
-With these tools, you can perform a number of different kinds of queries on your container environment. You can search for the existence of packages, examine changes to files and package status, view security vulnerabilities that may impact your environment, etc.
+This repository contains the anchore analysis scanner tool (with a basic CLI interface), which can be appropriate for lower-level integrations - for new users and current users who have been looking to deploy Anchore as a centralized service with an API, a new open source project called the Anchore Engine has been released (with its own light-weight client CLI) which extends the capabilities of anchore beyond what usage of the scanner tool alone can provide.  The new project page links are below, which include installation/quickstart instructions, API documents and usage guides.
 
-Anchore has been designed to integrate transparently with typical developer workflows, and plug seamlessly into Continuous Integration/Continuous Deployment workflows. The concept of "gates" allows you to control which container images are allowed to be promoted into staging or production environments, based on a wide variety of conditions.
+* [Anchore Engine](https://github.com/anchore/anchore-engine)
+* [Anchore Engine CLI](https://github.com/anchore/anchore-cli)
 
-* [[Installation|Installing-Anchore]] - Learn how to install Anchore from packages, pip, source, pre-built containers, and via jenkins plugin.
-* [[Getting Started|Getting-Started]] - Learn some basic Anchore concepts and operation.
-* [[Analyzing Container Images|Analyzing-Container-Images]] - Learn how to use Anchore to analyze your own application containers.
-* [[Applying Policy Gates|Gates]] - Learn about Anchore's "gate" concept.
-* [[Querying Container Images|Example-Queries]] - Many example query commands along with description and output. 
-* [[Developing Anchore Modules| Developing-Anchore-Modules]] - Learn how to create your own Anchore modules.
-* [[Command Reference|Command-Reference]] - Command Reference Guide
+If you would like to deploy Anchore as an API accessible service within your environment, you should visit the [Anchore Engine](https://github.com/anchore/anchore-engine) project page to get started - note that the anchore-engine uses the anchore analysis scanner code from this repository as a dependency - if you're using the anchore engine you will not need to install the software from this repository manually.  If you are a current user of anchore and are not ready to try the anchore-engine yet, or you are interested in the core anchore container analysis scanner open source software itself, this is the code you're looking for.
+
+* [[Continue|Anchore-Core-Documentation]]
 
 To get in touch with us regarding contributions or help with Anchore tools, please go to [[Contact Anchore|Contact-Anchore]] page.
+
