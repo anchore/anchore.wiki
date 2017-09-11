@@ -16,9 +16,7 @@ Anchore has published a plugin for Jenkins which, along with Anchore’s open so
 
 Before getting started, one of two plugin operating 'modes' must be selected.  Selecting a mode will configure the plugin to either use a direct anchore scanner (which must be installed on each Jenkins worker node), or a second mode which configures the plugin to interact with the anchore engine service API (where the anchore engine has been installed with its service API accessible from the worker nodes).  Depending on which mode you select, the initial configuration/usage will differ.
 
-
-
-### Anchore Engine Mode
+### Anchore Engine Mode (recommended)
 
 In this mode, the usage model generally conforms to the following flow:
 
@@ -29,3 +27,15 @@ In this mode, the usage model generally conforms to the following flow:
 If you wish to use this mode, continue reading the installation/usage guide linked below:
 
 [[Anchore Jenkins Engine Mode]]
+
+### Anchore Local Mode
+
+In this mode, the usage model generally conforms to the following flow:
+
+1) A Jenkins job will build a container image on some worker node, and the name of the locally available image is written to a file (default anchore_images)
+2) The anchore build step will read the images from the anchore_images file and perform analysis/policy evaluation, by calling out to a locally running container with anchore pre-installed (see pre-requisites in the guide linked below).  The build step can optionally be configured to fail the build if the policy evaluation results in a 'STOP' action.
+3) The plugin will store the resulting policy evaluation and image query results with the job, for later inspection/review
+
+If you wish to use this mode, continue reading the installation/usage guide.
+
+[[Anchore Jenkins Local Mode]]
