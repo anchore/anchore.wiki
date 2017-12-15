@@ -1,11 +1,6 @@
 ## Communication Channels
 
-We would love to hear from you!  Our main source of communication is via IRC, where you can talk with Anchore developers and other Anchore users:
-
-```
-server: irc.freenode.net
-channel: #anchore
-```
+We would love to hear from you! Email slack@anchore.com to join our Slack channel and chat live with members of the Anchore community, or use the live chat option on https://anchore.io/.
 
 ### Bugs and Issues
 
