@@ -1,1 +1,0 @@
-Copyright © 2017 [Anchore, Inc](http://www.anchore.com/). All Rights Reserved.
